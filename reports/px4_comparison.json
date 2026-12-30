@@ -1,0 +1,59 @@
+{
+  "sitl": {
+    "url": "https://raw.githubusercontent.com/PX4/pyulog/main/test/sample_px4_events.ulg",
+    "sha256": "4b43a23a7b7f649004facba5c7835d800bbc8cc13e71cbc96678d971451e3d7e",
+    "board": "PX4_SITL",
+    "autostart": 10017,
+    "samples": 11,
+    "duration_s": 20.28,
+    "scored": 10,
+    "original_findings": 0,
+    "median_m": 0.039955,
+    "p95_m": 0.06477,
+    "landed_states": [
+      1,
+      2,
+      1
+    ],
+    "single_test_on_copy": {
+      "unknown_drone": [
+        "Rogue/Unknown Drone"
+      ],
+      "unauthorized_control": [
+        "Unauthorized Controller"
+      ],
+      "gps_spoof_jump": [
+        "GPS Spoofing"
+      ]
+    }
+  },
+  "hardware": {
+    "url": "https://review.px4.io/download?log=60f0a65f-fea3-46cc-b8db-23ac20adb24c",
+    "sha256": "91687f6888721f46a9507788a2d47f0ee8f2027c00e4556120003edece869f2b",
+    "board": "AMOVLAB_FLYCORE",
+    "autostart": 4014,
+    "samples": 97,
+    "duration_s": 204.0,
+    "scored": 96,
+    "original_findings": 0,
+    "median_m": 0.33585,
+    "p95_m": 0.98619,
+    "landed_states": [
+      null,
+      1,
+      2,
+      1
+    ],
+    "single_test_on_copy": {
+      "unknown_drone": [
+        "Rogue/Unknown Drone"
+      ],
+      "unauthorized_control": [
+        "Unauthorized Controller"
+      ],
+      "gps_spoof_jump": [
+        "GPS Spoofing"
+      ]
+    }
+  }
+}
