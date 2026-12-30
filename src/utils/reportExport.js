@@ -55,7 +55,9 @@ export function downloadSampleReport({ drones, alerts }) {
       a.status,
       a.timestamp,
       a.description,
-      a.evidence,
+      typeof a.evidence === 'object' && a.evidence !== null
+        ? JSON.stringify(a.evidence)
+        : a.evidence,
     ]),
   ];
 

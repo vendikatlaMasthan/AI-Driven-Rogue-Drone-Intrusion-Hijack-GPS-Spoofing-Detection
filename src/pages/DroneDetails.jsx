@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -20,10 +21,25 @@ import { DroneTelemetryHistoryChart } from '../components/charts/DroneTelemetryH
 import { ActivityTimeline } from '../components/widgets/ActivityTimeline';
 import { AlertsTable } from '../components/tables/AlertsTable';
 import { formatCoord, formatRelativeTime, formatTime } from '../utils/formatters';
+import { formatEvidenceSummary } from '../services/adapters';
 
 export function DroneDetails() {
   const { id } = useParams();
-  const { drones, flightPaths, telemetryHistory, alerts, updateAlertStatus } = useDroneSOC();
+  const {
+    drones,
+    flightPaths,
+    telemetryHistory,
+    alerts,
+    updateAlertStatus,
+    fetchDroneDetail,
+    isLiveBackend,
+  } = useDroneSOC();
+
+  useEffect(() => {
+    if (isLiveBackend && id) {
+      fetchDroneDetail(id);
+    }
+  }, [isLiveBackend, id, fetchDroneDetail]);
 
   const drone = drones.find((d) => d.id.toLowerCase() === String(id).toLowerCase());
 
@@ -74,7 +90,7 @@ export function DroneDetails() {
   const securityTimeline = relatedAlerts.map((a) => ({
     id: `sec-${a.id}`,
     title: `${a.id} · ${a.type} (${a.status})`,
-    detail: a.evidence || a.description,
+    detail: formatEvidenceSummary(a.evidence) || a.description,
     tone: a.severity,
     timestamp: a.timestamp,
   }));

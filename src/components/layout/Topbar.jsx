@@ -1,10 +1,10 @@
-import { Menu, Pause, Play, FlaskConical, ShieldAlert } from 'lucide-react';
+import { Menu, Pause, Play, FlaskConical, ShieldAlert, Radio } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useDroneSOC } from '../../context/DroneSOCContext';
 import { formatTime } from '../../utils/formatters';
 
 export function Topbar({ onOpenMenu, pageTitle, pageSubtitle, sectorCode }) {
-  const { simulation, toggleSimulation, metrics } = useDroneSOC();
+  const { simulation, toggleSimulation, metrics, isLiveBackend } = useDroneSOC();
 
   return (
     <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-soc-border bg-soc-void/90 px-4 backdrop-blur-md lg:px-6">
@@ -36,10 +36,29 @@ export function Topbar({ onOpenMenu, pageTitle, pageSubtitle, sectorCode }) {
       </div>
 
       <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
-        {/* Visible Demo Label */}
-        <span className="hidden items-center gap-1.5 rounded-full border border-amber-500/35 bg-amber-500/10 px-2.5 py-1 text-[10.5px] font-semibold tracking-wide text-amber-200 md:inline-flex">
-          <FlaskConical className="h-3 w-3" aria-hidden="true" />
-          Demo / Simulated Data
+        {/* Live Backend / Demo Mode Indicator */}
+        <span
+          className={`hidden items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10.5px] font-semibold tracking-wide md:inline-flex ${
+            isLiveBackend
+              ? 'border-green-500/40 bg-green-500/15 text-green-200'
+              : 'border-orange-500/40 bg-orange-500/10 text-orange-200'
+          }`}
+        >
+          {isLiveBackend ? (
+            <>
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-green-400" />
+              </span>
+              <Radio className="h-3 w-3" aria-hidden="true" />
+              Live backend
+            </>
+          ) : (
+            <>
+              <FlaskConical className="h-3 w-3" aria-hidden="true" />
+              Demo mode
+            </>
+          )}
         </span>
 
         {/* Live Telemetry Clock */}

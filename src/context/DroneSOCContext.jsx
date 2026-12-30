@@ -1,4 +1,12 @@
-import { createContext, useContext, useReducer, useCallback, useMemo } from 'react';
+import {
+  createContext,
+  useContext,
+  useReducer,
+  useCallback,
+  useMemo,
+  useRef,
+  useEffect,
+} from 'react';
 import {
   INITIAL_DRONES,
   INITIAL_ALERTS,
@@ -8,17 +16,28 @@ import {
   buildInitialTelemetryHistory,
 } from '../data/sampleData';
 import { clamp, formatShortTime, formatTime } from '../utils/formatters';
+import { api } from '../services/api';
+import {
+  SCENARIO_TO_BACKEND,
+  adaptAlert,
+  adaptDrone,
+  adaptSimStatus,
+  adaptTrendSeries,
+} from '../services/adapters';
+import { useBackendStream } from '../hooks/useBackendStream';
 
 const DroneSOCContext = createContext(null);
 
 function cloneInitialState() {
   const drones = INITIAL_DRONES.map((d) => ({ ...d }));
   return {
+    connectionMode: 'demo', // 'live' | 'demo'
     drones,
     flightPaths: buildInitialFlightPaths(drones),
     telemetryHistory: buildInitialTelemetryHistory(drones),
     alerts: INITIAL_ALERTS.map((a) => ({ ...a })),
     trendSeries: INITIAL_TREND_SERIES.map((t) => ({ ...t })),
+    backendStats: null,
     simulation: {
       isRunning: true,
       tickIntervalMs: 2000,
@@ -31,7 +50,7 @@ function cloneInitialState() {
         id: 'LOG-INIT',
         timestamp: new Date().toISOString(),
         label: 'Command Centre Online',
-        detail: 'Loaded 8 registered drones, 1 unregistered drone (DRN-666), 3 geofences, and 12 sample alerts.',
+        detail: 'Connecting to DroneSOC backend (falling back to Demo mode if unreachable).',
         tone: 'info',
       },
     ],
@@ -40,11 +59,173 @@ function cloneInitialState() {
   };
 }
 
+function appendLog(eventLog, entry) {
+  return [entry, ...eventLog].slice(0, 18);
+}
+
 function reducer(state, action) {
   switch (action.type) {
-    case 'SIMULATION_TICK': {
+    case 'SET_CONNECTION_MODE': {
+      const mode = action.payload;
+      if (state.connectionMode === mode) return state;
+      return {
+        ...state,
+        connectionMode: mode,
+        eventLog: appendLog(state.eventLog, {
+          id: `LOG-CONN-${Date.now().toString(36).slice(-4)}`,
+          timestamp: new Date().toISOString(),
+          label: mode === 'live' ? 'Backend Connected' : 'Demo Mode Active',
+          detail:
+            mode === 'live'
+              ? 'WebSocket stream established with FastAPI backend.'
+              : 'Backend unreachable; using local simulated sample data.',
+          tone: mode === 'live' ? 'green' : 'orange',
+        }),
+      };
+    }
+
+    case 'WS_DRONES': {
+      const incoming = (action.payload || []).map(adaptDrone).filter(Boolean);
+      if (!incoming.length) return state;
       const nowIso = new Date().toISOString();
-      const shortTickLabel = formatTime(nowIso).slice(3); // MM:SS
+      const shortTickLabel = formatTime(nowIso).slice(3);
+      const nextPaths = { ...state.flightPaths };
+      const nextHistory = { ...state.telemetryHistory };
+
+      incoming.forEach((d) => {
+        const existingPath = nextPaths[d.id] || [];
+        const lastPt = existingPath[existingPath.length - 1];
+        if (!lastPt || lastPt[0] !== d.lat || lastPt[1] !== d.lon) {
+          nextPaths[d.id] = [...existingPath.slice(-19), [d.lat, d.lon]];
+        }
+
+        const existingHist = nextHistory[d.id] || [];
+        nextHistory[d.id] = [
+          ...existingHist.slice(-15),
+          {
+            time: shortTickLabel,
+            altitude: Math.round(d.altitude_m),
+            speed: Number(d.speed_mps.toFixed(1)),
+            battery: Math.round(d.battery_pct),
+          },
+        ];
+      });
+
+      return {
+        ...state,
+        connectionMode: 'live',
+        drones: incoming,
+        flightPaths: nextPaths,
+        telemetryHistory: nextHistory,
+      };
+    }
+
+    case 'WS_FLIGHT_PATHS': {
+      const incoming = action.payload || {};
+      return {
+        ...state,
+        flightPaths: { ...state.flightPaths, ...incoming },
+      };
+    }
+
+    case 'WS_ALERTS_SNAPSHOT': {
+      const list = (action.payload || []).map(adaptAlert).filter(Boolean);
+      return {
+        ...state,
+        connectionMode: 'live',
+        alerts: list,
+      };
+    }
+
+    case 'WS_ALERT_NEW': {
+      const alert = adaptAlert(action.payload);
+      if (!alert) return state;
+      const exists = state.alerts.some((a) => a.id === alert.id);
+      const updated = exists
+        ? state.alerts.map((a) => (a.id === alert.id ? alert : a))
+        : [alert, ...state.alerts];
+      return {
+        ...state,
+        alerts: updated,
+        eventLog: appendLog(state.eventLog, {
+          id: `LOG-${alert.id}`,
+          timestamp: alert.timestamp,
+          label: alert.type,
+          detail: `${alert.id} (${alert.severity}) raised on ${alert.droneId}.`,
+          tone: alert.severity === 'Critical' || alert.severity === 'High' ? 'red' : 'orange',
+        }),
+      };
+    }
+
+    case 'WS_ALERT_UPDATE': {
+      const alert = adaptAlert(action.payload);
+      if (!alert) return state;
+      const exists = state.alerts.some((a) => a.id === alert.id);
+      const updated = exists
+        ? state.alerts.map((a) => (a.id === alert.id ? alert : a))
+        : [alert, ...state.alerts];
+      return {
+        ...state,
+        alerts: updated,
+        eventLog: appendLog(state.eventLog, {
+          id: `LOG-UPD-${alert.id}-${Date.now().toString(36).slice(-3)}`,
+          timestamp: new Date().toISOString(),
+          label: `Alert ${alert.status}`,
+          detail: `${alert.id} (${alert.type}) on ${alert.droneId} is now ${alert.status}.`,
+          tone: alert.status === 'Resolved' ? 'green' : 'info',
+        }),
+      };
+    }
+
+    case 'WS_STATS': {
+      const stats = action.payload;
+      if (!stats) return state;
+      const trend = adaptTrendSeries(stats);
+      return {
+        ...state,
+        backendStats: stats,
+        trendSeries: trend.length > 0 ? trend : state.trendSeries,
+      };
+    }
+
+    case 'WS_STATUS': {
+      const sim = adaptSimStatus(action.payload);
+      if (!sim) return state;
+      return {
+        ...state,
+        simulation: {
+          ...state.simulation,
+          ...sim,
+        },
+      };
+    }
+
+    case 'SET_DRONE_DETAIL_CACHE': {
+      const { droneId, flightPath, telemetryHistory } = action.payload;
+      return {
+        ...state,
+        flightPaths:
+          Array.isArray(flightPath) && flightPath.length > 0
+            ? { ...state.flightPaths, [droneId]: flightPath }
+            : state.flightPaths,
+        telemetryHistory:
+          Array.isArray(telemetryHistory) && telemetryHistory.length > 0
+            ? { ...state.telemetryHistory, [droneId]: telemetryHistory }
+            : state.telemetryHistory,
+      };
+    }
+
+    case 'SET_LAST_SIM_RESULT': {
+      return {
+        ...state,
+        lastSimulationResult: action.payload,
+      };
+    }
+
+    case 'SIMULATION_TICK': {
+      // Used ONLY in Demo mode when backend is unreachable
+      const nowIso = new Date().toISOString();
+      const shortTickLabel = formatTime(nowIso).slice(3);
       const nextPaths = { ...state.flightPaths };
       const nextHistory = { ...state.telemetryHistory };
 
@@ -136,7 +317,7 @@ function reducer(state, action) {
       return {
         ...state,
         alerts: updatedAlerts,
-        eventLog: logEntry ? [logEntry, ...state.eventLog].slice(0, 14) : state.eventLog,
+        eventLog: logEntry ? appendLog(state.eventLog, logEntry) : state.eventLog,
       };
     }
 
@@ -207,7 +388,7 @@ function reducer(state, action) {
           timestamp: nowIso,
           summary: scenario.alertDescription,
         },
-        eventLog: [logEntry, ...state.eventLog].slice(0, 14),
+        eventLog: appendLog(state.eventLog, logEntry),
         nextAlertSeq: state.nextAlertSeq + 1,
         simulation: {
           ...state.simulation,
@@ -218,6 +399,22 @@ function reducer(state, action) {
 
     case 'RESET_DEMO': {
       return cloneInitialState();
+    }
+
+    case 'RESET_LIVE_UI': {
+      return {
+        ...state,
+        lastSimulationResult: null,
+        flightPaths: {},
+        telemetryHistory: {},
+        eventLog: appendLog(state.eventLog, {
+          id: `LOG-RST-${Date.now().toString(36).slice(-4)}`,
+          timestamp: new Date().toISOString(),
+          label: 'System Reset',
+          detail: 'Backend alerts, telemetry history, and drone states reset to baseline.',
+          tone: 'info',
+        }),
+      };
     }
 
     case 'ADD_TOAST': {
@@ -241,6 +438,10 @@ function reducer(state, action) {
 
 export function DroneSOCProvider({ children }) {
   const [state, dispatch] = useReducer(reducer, undefined, cloneInitialState);
+  const modeRef = useRef(state.connectionMode);
+  useEffect(() => {
+    modeRef.current = state.connectionMode;
+  }, [state.connectionMode]);
 
   const pushToast = useCallback((message, tone = 'info', title = '') => {
     const id = `toast-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
@@ -257,7 +458,89 @@ export function DroneSOCProvider({ children }) {
     dispatch({ type: 'REMOVE_TOAST', payload: id });
   }, []);
 
-  const toggleSimulation = useCallback(() => {
+  const handleWsMessage = useCallback(
+    (type, data) => {
+      switch (type) {
+        case 'drones':
+          dispatch({ type: 'WS_DRONES', payload: data });
+          break;
+        case 'alerts_snapshot':
+          dispatch({ type: 'WS_ALERTS_SNAPSHOT', payload: data });
+          break;
+        case 'flight_paths':
+          dispatch({ type: 'WS_FLIGHT_PATHS', payload: data });
+          break;
+        case 'stats':
+          dispatch({ type: 'WS_STATS', payload: data });
+          break;
+        case 'status':
+          dispatch({ type: 'WS_STATUS', payload: data });
+          break;
+        case 'alert':
+          dispatch({ type: 'WS_ALERT_NEW', payload: data });
+          if (data?.id) {
+            pushToast(
+              `${data.type} on ${data.droneId} (${data.severity}).`,
+              data.severity === 'Critical' || data.severity === 'High' ? 'red' : 'orange',
+              `New Alert · ${data.id}`
+            );
+          }
+          break;
+        case 'alert_update':
+          dispatch({ type: 'WS_ALERT_UPDATE', payload: data });
+          break;
+        default:
+          break;
+      }
+    },
+    [pushToast]
+  );
+
+  const handleWsStateChange = useCallback(async (wsState) => {
+    if (wsState === 'connected') {
+      dispatch({ type: 'SET_CONNECTION_MODE', payload: 'live' });
+      try {
+        // Ensure simulator is running automatically if backend started stopped
+        const st = await api.get('/api/simulator/status');
+        if (st && !st.is_running) {
+          const started = await api.post('/api/simulator/start');
+          dispatch({ type: 'WS_STATUS', payload: started });
+        }
+      } catch {
+        // Snapshot over WS will still arrive
+      }
+    } else {
+      dispatch({ type: 'SET_CONNECTION_MODE', payload: 'demo' });
+    }
+  }, []);
+
+  useBackendStream({
+    onMessage: handleWsMessage,
+    onStateChange: handleWsStateChange,
+  });
+
+  const toggleSimulation = useCallback(async () => {
+    if (modeRef.current === 'live') {
+      const targetRunning = !state.simulation.isRunning;
+      try {
+        const res = await api.post(
+          targetRunning ? '/api/simulator/start' : '/api/simulator/stop'
+        );
+        dispatch({ type: 'WS_STATUS', payload: res });
+        pushToast(
+          targetRunning
+            ? 'Backend telemetry simulator resumed.'
+            : 'Backend telemetry simulator paused.',
+          targetRunning ? 'green' : 'orange',
+          targetRunning ? 'Simulator Started' : 'Simulator Paused'
+        );
+        return;
+      } catch (err) {
+        pushToast(err.message || 'Failed to toggle simulator.', 'red', 'Backend Error');
+        return;
+      }
+    }
+
     const nextState = !state.simulation.isRunning;
     dispatch({ type: 'TOGGLE_SIMULATION' });
     pushToast(
@@ -268,7 +551,25 @@ export function DroneSOCProvider({ children }) {
   }, [state.simulation.isRunning, pushToast]);
 
   const updateAlertStatus = useCallback(
-    (alertId, status) => {
+    async (alertId, status) => {
+      if (modeRef.current === 'live') {
+        try {
+          const updated = await api.patch(`/api/alerts/${encodeURIComponent(alertId)}`, {
+            status,
+          });
+          dispatch({ type: 'WS_ALERT_UPDATE', payload: updated });
+          pushToast(
+            `${alertId} marked as ${status}.`,
+            status === 'Resolved' ? 'green' : 'cyan',
+            'Incident Updated'
+          );
+          return;
+        } catch (err) {
+          pushToast(err.message || 'Failed to update alert.', 'red', 'Update Failed');
+          return;
+        }
+      }
+
       dispatch({ type: 'UPDATE_ALERT_STATUS', payload: { alertId, status } });
       pushToast(
         `${alertId} marked as ${status}.`,
@@ -280,7 +581,47 @@ export function DroneSOCProvider({ children }) {
   );
 
   const triggerScenario = useCallback(
-    (scenarioId) => {
+    async (scenarioId) => {
+      if (modeRef.current === 'live') {
+        const backendName = SCENARIO_TO_BACKEND[scenarioId] || scenarioId;
+        const meta = SIMULATION_SCENARIOS.find((s) => s.id === scenarioId);
+        try {
+          const res = await api.post(`/api/simulator/scenario/${backendName}`, {});
+          const targetId = res?.target_drone_id || meta?.targetDroneId || 'DRN-001';
+          const label = meta?.label || backendName.replace(/_/g, ' ');
+          const accent =
+            backendName === 'normal'
+              ? 'green'
+              : backendName === 'unknown_drone' || backendName.startsWith('gps_spoof')
+                ? 'red'
+                : 'orange';
+
+          dispatch({
+            type: 'SET_LAST_SIM_RESULT',
+            payload: {
+              scenarioId,
+              label,
+              accent,
+              alertId: backendName.toUpperCase(),
+              alertType: meta?.alertType || label,
+              severity: meta?.severity || (accent === 'red' ? 'High' : 'Medium'),
+              droneId: targetId,
+              timestamp: new Date().toISOString(),
+              summary: `Injected '${backendName}' on ${targetId} (${res?.packets_processed ?? 0} packets processed).`,
+            },
+          });
+          pushToast(
+            `Scenario '${backendName}' injected on ${targetId}.`,
+            accent,
+            `Simulated: ${label}`
+          );
+          return;
+        } catch (err) {
+          pushToast(err.message || 'Scenario injection failed.', 'red', 'Backend Error');
+          return;
+        }
+      }
+
       const scenario = SIMULATION_SCENARIOS.find((s) => s.id === scenarioId);
       if (!scenario) return;
       dispatch({ type: 'TRIGGER_SCENARIO', payload: scenarioId });
@@ -293,10 +634,56 @@ export function DroneSOCProvider({ children }) {
     [pushToast]
   );
 
-  const resetDemo = useCallback(() => {
+  const resetDemo = useCallback(async () => {
+    if (modeRef.current === 'live') {
+      try {
+        await api.post('/api/simulator/reset');
+        dispatch({ type: 'RESET_LIVE_UI' });
+        const [dronesRes, alertsRes, statsRes] = await Promise.all([
+          api.get('/api/drones'),
+          api.get('/api/alerts'),
+          api.get('/api/stats'),
+        ]);
+        dispatch({ type: 'WS_DRONES', payload: dronesRes });
+        dispatch({ type: 'WS_ALERTS_SNAPSHOT', payload: alertsRes });
+        dispatch({ type: 'WS_STATS', payload: statsRes });
+        pushToast(
+          'Backend database reset: alerts cleared and baseline drones restored.',
+          'cyan',
+          'System Reset'
+        );
+        return;
+      } catch (err) {
+        pushToast(err.message || 'Failed to reset backend.', 'red', 'Reset Error');
+        return;
+      }
+    }
+
     dispatch({ type: 'RESET_DEMO' });
-    pushToast('All drones, flight paths, alerts, and trend charts restored to baseline.', 'cyan', 'Demo Reset');
+    pushToast(
+      'All drones, flight paths, alerts, and trend charts restored to baseline.',
+      'cyan',
+      'Demo Reset'
+    );
   }, [pushToast]);
+
+  const fetchDroneDetail = useCallback(async (droneId) => {
+    if (modeRef.current !== 'live' || !droneId) return null;
+    try {
+      const detail = await api.get(`/api/drones/${encodeURIComponent(droneId)}`);
+      dispatch({
+        type: 'SET_DRONE_DETAIL_CACHE',
+        payload: {
+          droneId: detail.id,
+          flightPath: detail.flight_path,
+          telemetryHistory: detail.telemetry_history,
+        },
+      });
+      return adaptDrone(detail);
+    } catch {
+      return null;
+    }
+  }, []);
 
   const tickSimulation = useCallback(() => {
     dispatch({ type: 'SIMULATION_TICK' });
@@ -319,7 +706,6 @@ export function DroneSOCProvider({ children }) {
       (a) => a.severity === 'Critical' && a.status !== 'Resolved'
     ).length;
 
-    // Airspace Security Health Score (0-100) derived strictly from simulated state
     const penalty = suspicious * 14 + criticalAlerts * 9 + unregistered * 10 + weak * 4 + lost * 5;
     const healthScore = clamp(100 - penalty, 12, 100);
     const threatLevel =
@@ -353,12 +739,14 @@ export function DroneSOCProvider({ children }) {
   const value = useMemo(
     () => ({
       ...state,
+      isLiveBackend: state.connectionMode === 'live',
       metrics,
       tickSimulation,
       toggleSimulation,
       updateAlertStatus,
       triggerScenario,
       resetDemo,
+      fetchDroneDetail,
       pushToast,
       dismissToast,
     }),
@@ -370,6 +758,7 @@ export function DroneSOCProvider({ children }) {
       updateAlertStatus,
       triggerScenario,
       resetDemo,
+      fetchDroneDetail,
       pushToast,
       dismissToast,
     ]

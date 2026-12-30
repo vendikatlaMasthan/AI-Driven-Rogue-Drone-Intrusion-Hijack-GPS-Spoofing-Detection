@@ -30,7 +30,7 @@ const LEVEL_BADGE = {
 };
 
 export function Sidebar({ isOpen, onClose }) {
-  const { metrics } = useDroneSOC();
+  const { metrics, isLiveBackend } = useDroneSOC();
 
   return (
     <>
@@ -151,13 +151,36 @@ export function Sidebar({ isOpen, onClose }) {
             <span className="font-mono font-medium text-slate-200">BLR · 12.97°N</span>
           </div>
 
-          <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-3">
-            <div className="flex items-center gap-2 text-xs font-semibold text-amber-200">
-              <FlaskConical className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              Demo / Simulated Data
+          <div
+            className={`rounded-lg border p-3 ${
+              isLiveBackend
+                ? 'border-green-500/35 bg-green-500/10'
+                : 'border-orange-500/35 bg-orange-500/10'
+            }`}
+          >
+            <div
+              className={`flex items-center gap-2 text-xs font-semibold ${
+                isLiveBackend ? 'text-green-200' : 'text-orange-200'
+              }`}
+            >
+              {isLiveBackend ? (
+                <span className="relative flex h-2.5 w-2.5 shrink-0">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
+                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-green-400" />
+                </span>
+              ) : (
+                <FlaskConical className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              )}
+              {isLiveBackend ? 'Live backend' : 'Demo mode'}
             </div>
-            <p className="mt-1 text-[10.5px] leading-snug text-amber-100/75">
-              Frontend-only command centre simulation. No real drones, RF feeds, or live AI backend.
+            <p
+              className={`mt-1 text-[10.5px] leading-snug ${
+                isLiveBackend ? 'text-green-100/75' : 'text-orange-100/75'
+              }`}
+            >
+              {isLiveBackend
+                ? 'Streaming live telemetry, SQLite alerts & Isolation Forest scores via FastAPI WS.'
+                : 'Backend unreachable. Showing local simulated sample data.'}
             </p>
           </div>
         </div>

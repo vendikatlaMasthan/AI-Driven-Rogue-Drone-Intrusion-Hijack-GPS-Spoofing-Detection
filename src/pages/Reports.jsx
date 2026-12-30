@@ -1,7 +1,9 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Download, FileText, ShieldAlert, CheckCircle2, Radar } from 'lucide-react';
 import { useDroneSOC } from '../context/DroneSOCContext';
 import { ALERT_TYPES, SEVERITIES, THREAT_TYPE_META } from '../data/sampleData';
+import { api } from '../services/api';
+import { adaptTrendSeries } from '../services/adapters';
 import { AlertsByTypeChart } from '../components/charts/AlertsByTypeChart';
 import { SecurityDistributionChart } from '../components/charts/SecurityDistributionChart';
 import { ThreatTrendChart } from '../components/charts/ThreatTrendChart';
@@ -11,25 +13,60 @@ import { StatCard } from '../components/cards/StatCard';
 import { downloadSampleReport } from '../utils/reportExport';
 
 export function Reports() {
-  const { drones, alerts, trendSeries, metrics, pushToast } = useDroneSOC();
+  const { drones, alerts, trendSeries, metrics, isLiveBackend, pushToast } = useDroneSOC();
+  const [summary, setSummary] = useState(null);
+
+  useEffect(() => {
+    if (!isLiveBackend) {
+      setSummary(null);
+      return;
+    }
+    let cancelled = false;
+    api
+      .get('/api/reports/summary')
+      .then((res) => {
+        if (!cancelled) setSummary(res);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [isLiveBackend, alerts.length, drones.length]);
 
   const alertsByTypeData = useMemo(() => {
     return ALERT_TYPES.map((type) => ({
       name: THREAT_TYPE_META[type]?.shortLabel || type,
       fullName: type,
-      count: alerts.filter((a) => a.type === type).length,
+      count:
+        summary?.alerts_by_type?.[type] ??
+        alerts.filter((a) => a.type === type).length,
     }));
-  }, [alerts]);
+  }, [alerts, summary]);
 
   const severityData = useMemo(() => {
     return SEVERITIES.map((sev) => ({
       name: sev,
-      count: alerts.filter((a) => a.severity === sev).length,
+      count:
+        summary?.alerts_by_severity?.[sev] ??
+        alerts.filter((a) => a.severity === sev).length,
     }));
-  }, [alerts]);
+  }, [alerts, summary]);
 
-  const resolvedCount = alerts.filter((a) => a.status === 'Resolved').length;
-  const resolvedRate = alerts.length > 0 ? Math.round((resolvedCount / alerts.length) * 100) : 0;
+  const activeTrendSeries = useMemo(() => {
+    const adapted = adaptTrendSeries(summary);
+    return adapted.length > 0 ? adapted : trendSeries;
+  }, [summary, trendSeries]);
+
+  const resolvedCount =
+    summary?.totals?.resolved_alerts ??
+    alerts.filter((a) => a.status === 'Resolved').length;
+  const totalAlertsCount = summary?.totals?.alerts ?? alerts.length;
+  const resolvedRate =
+    summary?.totals?.resolution_rate_pct !== undefined
+      ? Math.round(summary.totals.resolution_rate_pct)
+      : totalAlertsCount > 0
+        ? Math.round((resolvedCount / totalAlertsCount) * 100)
+        : 0;
 
   const handleDownload = () => {
     downloadSampleReport({ drones, alerts });
@@ -136,7 +173,7 @@ export function Reports() {
               </span>
             </div>
           </div>
-          <ThreatTrendChart data={trendSeries} height={240} variant="line" />
+          <ThreatTrendChart data={activeTrendSeries} height={240} variant="line" />
         </div>
 
         <div className="soc-card p-5 lg:col-span-4">

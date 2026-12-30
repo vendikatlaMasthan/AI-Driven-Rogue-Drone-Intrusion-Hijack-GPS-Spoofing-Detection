@@ -13,6 +13,8 @@ import {
   ArrowUpRight,
   Crosshair,
   Zap,
+  Repeat,
+  Gauge,
 } from 'lucide-react';
 import { useDroneSOC } from '../context/DroneSOCContext';
 import { SIMULATION_SCENARIOS } from '../data/sampleData';
@@ -24,7 +26,30 @@ const SCENARIO_ICONS = {
   spoofing: NavigationOff,
   unauthorized: Radio,
   comm_failure: WifiOff,
+  replay: Repeat,
+  abnormal_speed: Gauge,
 };
+
+const EXTRA_LIVE_SCENARIOS = [
+  {
+    id: 'replay',
+    label: 'Replay Attack',
+    description: 'Re-transmits a captured, valid HMAC-signed command with a stale sequence number.',
+    accent: 'orange',
+    targetDroneId: 'DRN-004',
+    alertType: 'Replay Attack',
+    severity: 'High',
+  },
+  {
+    id: 'abnormal_speed',
+    label: 'Abnormal Speed',
+    description: 'Pushes drone velocity above its registered urban corridor limit (20 m/s).',
+    accent: 'orange',
+    targetDroneId: 'DRN-001',
+    alertType: 'Abnormal Speed',
+    severity: 'Medium',
+  },
+];
 
 const SCENARIO_STYLES = {
   green: {
@@ -56,10 +81,15 @@ export function SimulationControl() {
     metrics,
     eventLog,
     lastSimulationResult,
+    isLiveBackend,
     toggleSimulation,
     triggerScenario,
     resetDemo,
   } = useDroneSOC();
+
+  const scenariosList = isLiveBackend
+    ? [...SIMULATION_SCENARIOS, ...EXTRA_LIVE_SCENARIOS]
+    : SIMULATION_SCENARIOS;
 
   const feedbackStyle = lastSimulationResult
     ? SCENARIO_STYLES[lastSimulationResult.accent] || SCENARIO_STYLES.orange
@@ -160,7 +190,7 @@ export function SimulationControl() {
 
       {/* Scenario Cards */}
       <section aria-label="Simulation scenario triggers" className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-        {SIMULATION_SCENARIOS.map((scenario) => {
+        {scenariosList.map((scenario) => {
           const Icon = SCENARIO_ICONS[scenario.id] || Radar;
           const style = SCENARIO_STYLES[scenario.accent] || SCENARIO_STYLES.orange;
 

@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { SeverityBadge } from '../badges/SeverityBadge';
 import { formatRelativeTime } from '../../utils/formatters';
+import { formatEvidenceSummary } from '../../services/adapters';
 
 const ICON_MAP = {
   'Rogue/Unknown Drone': Radar,
@@ -125,7 +126,7 @@ export function ThreatTypeCard({ type, meta, count, openCount, latestAlert }) {
           <div className="flex items-start gap-2 border-t border-soc-border pt-2">
             <Fingerprint className="mt-0.5 h-3.5 w-3.5 shrink-0 text-cyan-400" aria-hidden="true" />
             <p className="font-mono text-[10.5px] leading-relaxed text-slate-300">
-              {latestAlert.evidence}
+              {formatEvidenceSummary(latestAlert.evidence)}
             </p>
           </div>
         )}

@@ -2,10 +2,11 @@ import { useEffect } from 'react';
 import { useDroneSOC } from '../context/DroneSOCContext';
 
 export function useSimulation() {
-  const { simulation, tickSimulation, toggleSimulation } = useDroneSOC();
+  const { simulation, connectionMode, tickSimulation, toggleSimulation } = useDroneSOC();
 
   useEffect(() => {
-    if (!simulation.isRunning) return undefined;
+    // Only run local random drift ticks when disconnected from backend (Demo mode)
+    if (connectionMode === 'live' || !simulation.isRunning) return undefined;
 
     const timerId = window.setInterval(() => {
       tickSimulation();
@@ -14,7 +15,7 @@ export function useSimulation() {
     return () => {
       window.clearInterval(timerId);
     };
-  }, [simulation.isRunning, simulation.tickIntervalMs, tickSimulation]);
+  }, [connectionMode, simulation.isRunning, simulation.tickIntervalMs, tickSimulation]);
 
   return {
     isRunning: simulation.isRunning,
