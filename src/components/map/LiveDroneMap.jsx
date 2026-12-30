@@ -106,6 +106,11 @@ export function LiveDroneMap({
     }
   };
 
+  if (drones[0]?.zone === 'PX4 lab') {
+    if (!drones.some(d => d.id === selectedDroneId)) selectedDroneId = drones[0].id;
+    showGeofences = false;
+    zoom = 17;
+  }
   const activeCenter = selectedDroneId
     ? (() => {
         const match = drones.find((d) => d.id === selectedDroneId);

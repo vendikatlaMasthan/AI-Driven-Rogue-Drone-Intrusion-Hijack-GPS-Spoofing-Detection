@@ -71,7 +71,12 @@ class TelemetryProcessor:
         )
 
     def process_packet(
-        self, raw_packet: dict[str, Any], broadcast: bool = True, sim_dt=None
+        self,
+        raw_packet: dict[str, Any],
+        broadcast: bool = True,
+        sim_dt=None,
+        *,
+        observed=False,
     ) -> dict[str, Any]:
         """Strip truth, run rules + Isolation Forest, persist state & alerts, and broadcast."""
         clean_packet = strip_truth(raw_packet)
@@ -79,11 +84,27 @@ class TelemetryProcessor:
 
         with self._lock:
             # Rule-based pipeline runs first; never reads truth, hdop, or satellites.
-            rule_findings = self.pipeline.process(clean_packet, sim_dt=sim_dt)
+            if observed:
+                from px4_lab.controller import inspect
+
+                rule_findings = inspect(self.pipeline, clean_packet)
+                for item in rule_findings:
+                    item["evidence"].update(
+                        source=clean_packet["source"],
+                        scenario=clean_packet["scenario"],
+                        velocity_source="PX4 local estimate",
+                        controller_auth="test only"
+                        if clean_packet["command"]
+                        else "unobserved",
+                    )
+            else:
+                rule_findings = self.pipeline.process(clean_packet, sim_dt=sim_dt)
             registry_entry = self.pipeline.registry_checker.get_entry(drone_id)
 
             # Isolation Forest adds anomaly score; never overrides rule-based alerts.
-            anomaly_score, ml_finding = self.anomaly_detector.score(clean_packet)
+            anomaly_score, ml_finding = (
+                (None, None) if observed else self.anomaly_detector.score(clean_packet)
+            )
             findings = list(rule_findings)
             if ml_finding is not None and not rule_findings:
                 findings.append(ml_finding)
@@ -131,7 +152,7 @@ class TelemetryProcessor:
                         speed_mps=float(clean_packet["speed_mps"]),
                         heading_deg=float(clean_packet.get("heading_deg", 0.0)),
                         battery_pct=float(clean_packet["battery_pct"]),
-                        signal_dbm=float(clean_packet["signal_dbm"]),
+                        signal_dbm=clean_packet["signal_dbm"],
                         controller_id=str(cmd.get("controller_id", "UNKNOWN")),
                         anomaly_score=anomaly_score,
                         payload_json=json.dumps(stored_payload),
@@ -157,5 +178,6 @@ class TelemetryProcessor:
             "drone": drone_out,
             "anomaly_score": anomaly_score,
             "alerts_created": created_alerts,
+            "observed_types": [f["type"] for f in findings],
             "findings_count": len(findings),
         }

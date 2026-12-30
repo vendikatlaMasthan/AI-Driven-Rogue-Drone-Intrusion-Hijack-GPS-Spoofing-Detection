@@ -53,16 +53,22 @@ def serialize_drone(record: DroneRecord) -> dict[str, Any]:
         "speed_mps": round(float(record.speed_mps), 1),
         "heading_deg": round(float(record.heading_deg), 1),
         "battery_pct": round(float(record.battery_pct), 1),
-        "signal_dbm": round(float(record.signal_dbm), 1),
+        "signal_dbm": None
+        if record.signal_dbm is None
+        else round(record.signal_dbm, 1),
         "controller": record.controller,
         "zone": record.zone,
-        "anomaly_score": round(float(record.anomaly_score), 4),
+        "anomaly_score": None
+        if record.anomaly_score is None
+        else round(record.anomaly_score, 4),
         "packet_count": int(record.packet_count),
         "lastSeen": record.last_seen,
     }
 
 
 def _connection_from_signal(signal_dbm: float, has_gap: bool = False) -> str:
+    if signal_dbm is None:
+        return "online"
     if signal_dbm <= LOST_SIGNAL_DBM:
         return "lost"
     if signal_dbm < WEAK_SIGNAL_DBM or has_gap:
@@ -70,7 +76,9 @@ def _connection_from_signal(signal_dbm: float, has_gap: bool = False) -> str:
     return "online"
 
 
-def seed_baseline_drones(db: Session, registry_drones: dict[str, dict[str, Any]], overwrite: bool = False) -> None:
+def seed_baseline_drones(
+    db: Session, registry_drones: dict[str, dict[str, Any]], overwrite: bool = False
+) -> None:
     """Ensure DRN-001..006 and DRN-666 exist in SQLite without leaking secrets."""
     now_iso = datetime.now(timezone.utc).isoformat()
     if overwrite:
@@ -142,7 +150,7 @@ def update_drone_from_packet(
     drone_id = str(packet["drone_id"])
     record = db.get(DroneRecord, drone_id)
     seq = int(packet["telemetry_seq"])
-    signal_dbm = float(packet["signal_dbm"])
+    signal_dbm = packet["signal_dbm"]
     gps = packet["gps"]
     cmd = packet["command"]
     ts_iso = str(packet["timestamp"])
@@ -150,7 +158,9 @@ def update_drone_from_packet(
     if record is None:
         record = DroneRecord(
             id=drone_id,
-            name=registry_entry["name"] if registry_entry else "Unknown Intruder",
+            name=(packet["source"] + " · " + drone_id)
+            if "source" in packet
+            else (registry_entry["name"] if registry_entry else "Unknown Intruder"),
             registered=registry_entry is not None,
             status="active",
             connection=_connection_from_signal(signal_dbm),
@@ -162,8 +172,14 @@ def update_drone_from_packet(
             heading_deg=float(packet.get("heading_deg", 0.0)),
             battery_pct=float(packet["battery_pct"]),
             signal_dbm=signal_dbm,
-            controller=str(cmd["controller_id"]),
-            zone=registry_entry.get("zone", "Bengaluru Sector") if registry_entry else "Ulsoor Restricted Zone",
+            controller=str(cmd.get("controller_id", "Unobserved")),
+            zone="PX4 lab"
+            if "source" in packet
+            else (
+                registry_entry.get("zone", "Bengaluru Sector")
+                if registry_entry
+                else "Ulsoor Restricted Zone"
+            ),
             anomaly_score=anomaly_score,
             last_telemetry_seq=seq,
             packet_count=1,
@@ -179,7 +195,7 @@ def update_drone_from_packet(
         record.heading_deg = float(packet.get("heading_deg", 0.0))
         record.battery_pct = float(packet["battery_pct"])
         record.signal_dbm = signal_dbm
-        record.controller = str(cmd["controller_id"])
+        record.controller = str(cmd.get("controller_id", "Unobserved"))
         record.anomaly_score = anomaly_score
         record.status = "active"
         record.connection = _connection_from_signal(signal_dbm, has_gap=has_gap)
@@ -222,7 +238,9 @@ def list_drones(db: Session) -> list[dict[str, Any]]:
     return [serialize_drone(r) for r in records]
 
 
-def get_drone_flight_path(db: Session, drone_id: str, limit: int = 20) -> list[list[float]]:
+def get_drone_flight_path(
+    db: Session, drone_id: str, limit: int = 20
+) -> list[list[float]]:
     rows = db.execute(
         select(TelemetryRecord.lat, TelemetryRecord.lon)
         .where(TelemetryRecord.drone_id == drone_id)
@@ -232,7 +250,9 @@ def get_drone_flight_path(db: Session, drone_id: str, limit: int = 20) -> list[l
     return [[round(float(lat), 5), round(float(lon), 5)] for lat, lon in reversed(rows)]
 
 
-def get_drone_history(db: Session, drone_id: str, limit: int = 16) -> list[dict[str, Any]]:
+def get_drone_history(
+    db: Session, drone_id: str, limit: int = 16
+) -> list[dict[str, Any]]:
     rows = db.scalars(
         select(TelemetryRecord)
         .where(TelemetryRecord.drone_id == drone_id)
@@ -253,7 +273,9 @@ def get_drone_history(db: Session, drone_id: str, limit: int = 16) -> list[dict[
     return items
 
 
-def build_flight_paths_map(db: Session, limit: int = 20) -> dict[str, list[list[float]]]:
+def build_flight_paths_map(
+    db: Session, limit: int = 20
+) -> dict[str, list[list[float]]]:
     drones = db.scalars(select(DroneRecord.id)).all()
     return {did: get_drone_flight_path(db, did, limit=limit) for did in drones}
 
@@ -301,13 +323,20 @@ def build_stats(db: Session) -> dict[str, Any]:
             pass
 
     trend_per_minute = [
-        {"time": key, "threats": buckets[key], "normal": normal, "suspicious": suspicious}
+        {
+            "time": key,
+            "threats": buckets[key],
+            "normal": normal,
+            "suspicious": suspicious,
+        }
         for key in ordered_keys
     ]
 
     open_alerts = sum(1 for a in alerts if a.status != "Resolved")
     new_alerts = sum(1 for a in alerts if a.status == "New")
-    critical_alerts = sum(1 for a in alerts if a.severity == "Critical" and a.status != "Resolved")
+    critical_alerts = sum(
+        1 for a in alerts if a.severity == "Critical" and a.status != "Resolved"
+    )
 
     return {
         "totals": {
@@ -373,7 +402,9 @@ def build_reports_summary(db: Session) -> dict[str, Any]:
             "alerts": len(alerts),
             "open_alerts": stats["totals"]["open_alerts"],
             "resolved_alerts": resolved_total,
-            "resolution_rate_pct": round((resolved_total / len(alerts)) * 100, 1) if alerts else 0.0,
+            "resolution_rate_pct": round((resolved_total / len(alerts)) * 100, 1)
+            if alerts
+            else 0.0,
         },
         "normal_count": stats["normal"],
         "suspicious_count": stats["suspicious"],

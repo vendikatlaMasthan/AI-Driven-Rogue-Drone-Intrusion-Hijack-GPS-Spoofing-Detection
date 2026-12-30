@@ -15,7 +15,9 @@ class DroneRecord(Base):
     name: Mapped[str] = mapped_column(String(80), nullable=False)
     registered: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
     status: Mapped[str] = mapped_column(String(20), default="inactive", nullable=False)
-    connection: Mapped[str] = mapped_column(String(20), default="online", nullable=False)
+    connection: Mapped[str] = mapped_column(
+        String(20), default="online", nullable=False
+    )
     security: Mapped[str] = mapped_column(String(20), default="normal", nullable=False)
     lat: Mapped[float] = mapped_column(Float, nullable=False)
     lon: Mapped[float] = mapped_column(Float, nullable=False)
@@ -23,10 +25,14 @@ class DroneRecord(Base):
     speed_mps: Mapped[float] = mapped_column(Float, default=0.0, nullable=False)
     heading_deg: Mapped[float] = mapped_column(Float, default=0.0, nullable=False)
     battery_pct: Mapped[float] = mapped_column(Float, default=100.0, nullable=False)
-    signal_dbm: Mapped[float] = mapped_column(Float, default=-55.0, nullable=False)
-    controller: Mapped[str] = mapped_column(String(64), default="UNKNOWN", nullable=False)
-    zone: Mapped[str] = mapped_column(String(120), default="Bengaluru Sector", nullable=False)
-    anomaly_score: Mapped[float] = mapped_column(Float, default=0.0, nullable=False)
+    signal_dbm: Mapped[float | None] = mapped_column(Float, nullable=True)
+    controller: Mapped[str] = mapped_column(
+        String(64), default="UNKNOWN", nullable=False
+    )
+    zone: Mapped[str] = mapped_column(
+        String(120), default="Bengaluru Sector", nullable=False
+    )
+    anomaly_score: Mapped[float | None] = mapped_column(Float, nullable=True)
     last_telemetry_seq: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
     packet_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
     last_seen: Mapped[str] = mapped_column(String(64), nullable=False)
@@ -45,9 +51,9 @@ class TelemetryRecord(Base):
     speed_mps: Mapped[float] = mapped_column(Float, nullable=False)
     heading_deg: Mapped[float] = mapped_column(Float, nullable=False)
     battery_pct: Mapped[float] = mapped_column(Float, nullable=False)
-    signal_dbm: Mapped[float] = mapped_column(Float, nullable=False)
+    signal_dbm: Mapped[float | None] = mapped_column(Float, nullable=True)
     controller_id: Mapped[str] = mapped_column(String(64), nullable=False)
-    anomaly_score: Mapped[float] = mapped_column(Float, default=0.0, nullable=False)
+    anomaly_score: Mapped[float | None] = mapped_column(Float, nullable=True)
     payload_json: Mapped[str] = mapped_column(Text, nullable=False)
 
 
@@ -59,7 +65,9 @@ class AlertRecord(Base):
     type: Mapped[str] = mapped_column(String(64), index=True, nullable=False)
     drone_id: Mapped[str] = mapped_column(String(32), index=True, nullable=False)
     severity: Mapped[str] = mapped_column(String(20), index=True, nullable=False)
-    status: Mapped[str] = mapped_column(String(20), index=True, nullable=False, default="New")
+    status: Mapped[str] = mapped_column(
+        String(20), index=True, nullable=False, default="New"
+    )
     timestamp: Mapped[str] = mapped_column(String(64), index=True, nullable=False)
     description: Mapped[str] = mapped_column(Text, nullable=False)
     evidence_json: Mapped[str] = mapped_column(Text, nullable=False)

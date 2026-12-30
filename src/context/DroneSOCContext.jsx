@@ -86,7 +86,7 @@ function reducer(state, action) {
 
     case 'WS_DRONES': {
       const incoming = (action.payload || []).map(adaptDrone).filter(Boolean);
-      if (!incoming.length) return state;
+      if (!incoming.length) return { ...state, drones: [], flightPaths: {}, telemetryHistory: {} };
       const nowIso = new Date().toISOString();
       const shortTickLabel = formatTime(nowIso).slice(3);
       const nextPaths = { ...state.flightPaths };
@@ -502,7 +502,7 @@ export function DroneSOCProvider({ children }) {
       try {
         // Ensure simulator is running automatically if backend started stopped
         const st = await api.get('/api/simulator/status');
-        if (st && !st.is_running) {
+        if (st && !st.source && !st.is_running) {
           const started = await api.post('/api/simulator/start');
           dispatch({ type: 'WS_STATUS', payload: started });
         }
@@ -607,11 +607,11 @@ export function DroneSOCProvider({ children }) {
               severity: meta?.severity || (accent === 'red' ? 'High' : 'Medium'),
               droneId: targetId,
               timestamp: new Date().toISOString(),
-              summary: `Injected '${backendName}' on ${targetId} (${res?.packets_processed ?? 0} packets processed).`,
+              summary: res.queued ? `Queued ${backendName} for next observation.` : `Injected '${backendName}' on ${targetId} (${res?.packets_processed ?? 0} packets processed).`,
             },
           });
           pushToast(
-            `Scenario '${backendName}' injected on ${targetId}.`,
+            res.queued ? `Queued ${backendName} for next observation.` : `Scenario '${backendName}' injected on ${targetId}.`,
             accent,
             `Simulated: ${label}`
           );
@@ -637,7 +637,11 @@ export function DroneSOCProvider({ children }) {
   const resetDemo = useCallback(async () => {
     if (modeRef.current === 'live') {
       try {
-        await api.post('/api/simulator/reset');
+        const reset = await api.post('/api/simulator/reset');
+        if (reset.retained_history) {
+          pushToast('PX4 detectors reset. Flight history retained.', 'cyan', 'Observer');
+          return;
+        }
         dispatch({ type: 'RESET_LIVE_UI' });
         const [dronesRes, alertsRes, statsRes] = await Promise.all([
           api.get('/api/drones'),

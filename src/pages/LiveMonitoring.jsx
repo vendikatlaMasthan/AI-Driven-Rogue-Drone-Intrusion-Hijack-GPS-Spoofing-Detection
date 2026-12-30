@@ -109,7 +109,7 @@ export function LiveMonitoring() {
             <div>
               <p className="soc-eyebrow">// Tactical Airspace Overlay</p>
               <h2 className="mt-0.5 text-sm font-semibold text-white">
-                Bengaluru Live Geofence &amp; Track Map
+                {simulation.source ? 'PX4 · ' + simulation.source + ' · Altitude MSL' : 'Bengaluru Live Geofence & Track Map'}
               </h2>
             </div>
             <div className="flex items-center gap-2 font-mono text-[10.5px]">

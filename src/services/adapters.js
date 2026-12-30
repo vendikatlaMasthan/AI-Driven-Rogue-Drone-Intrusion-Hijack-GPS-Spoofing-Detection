@@ -26,10 +26,10 @@ export function adaptDrone(raw) {
     speed_mps: Number(raw.speed_mps ?? 0),
     heading_deg: Number(raw.heading_deg ?? 0),
     battery_pct: Number(raw.battery_pct ?? 0),
-    signal_dbm: raw.signal_dbm !== undefined ? Number(raw.signal_dbm) : null,
+    signal_dbm: raw.signal_dbm != null ? Number(raw.signal_dbm) : null,
     controller: raw.controller || 'UNKNOWN',
     zone: raw.zone || 'Bengaluru Sector',
-    anomaly_score: raw.anomaly_score !== undefined ? Number(raw.anomaly_score) : 0,
+    anomaly_score: raw.anomaly_score != null ? Number(raw.anomaly_score) : null,
     packet_count: raw.packet_count !== undefined ? Number(raw.packet_count) : 0,
     lastSeen: raw.lastSeen || new Date().toISOString(),
   };
@@ -64,6 +64,7 @@ export function adaptSimStatus(raw) {
   if (!raw) return null;
   return {
     isRunning: Boolean(raw.is_running),
+    source: raw.source || null,
     tickIntervalMs: Number(raw.tick_interval_ms ?? 2000),
     tickCount: Number(raw.tick_count ?? 0),
     packetsEmitted: Number(raw.packets_emitted ?? 0),

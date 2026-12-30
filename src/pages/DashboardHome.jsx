@@ -66,7 +66,7 @@ export function DashboardHome() {
         <div className="relative grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
           {/* Left Security Briefing */}
           <div className="lg:col-span-5">
-            <p className="soc-eyebrow">// Sector 04 · Bengaluru Airspace Command</p>
+            <p className="soc-eyebrow">{simulation.source ? 'PX4 · ' + simulation.source : '// Sector 04 · Bengaluru Airspace Command'}</p>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-white">
               Airspace Defense Overview
             </h2>

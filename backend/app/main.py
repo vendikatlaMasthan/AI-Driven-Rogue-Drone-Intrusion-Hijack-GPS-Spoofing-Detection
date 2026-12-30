@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import tempfile
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -33,6 +34,10 @@ def create_app(
     registry_path: Path | None = None,
     model_path: Path | None = None,
     sim_dt_seconds: float | None = None,
+    *,
+    px4_dir: Path | None = None,
+    replay: Path | None = None,
+    port: int = 14550,
 ) -> FastAPI:
     resolved_db = Path(db_path) if db_path is not None else DEFAULT_DB_PATH
     resolved_reg = Path(registry_path) if registry_path is not None else REGISTRY_PATH
@@ -40,6 +45,11 @@ def create_app(
     resolved_dt = (
         float(sim_dt_seconds) if sim_dt_seconds is not None else SIM_TICK_SECONDS
     )
+
+    if px4_dir is not None:
+        px4_dir.mkdir(exist_ok=True, parents=True)
+        session = Path(tempfile.mkdtemp(prefix="flight-", dir=px4_dir))
+        resolved_db = session / "flight.db"
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
@@ -49,8 +59,9 @@ def create_app(
 
         # 2) Load registry and seed baseline drones (preserving any existing state/alerts)
         registry_map = load_registry_map(resolved_reg)
-        with db_manager.SessionLocal() as db:
-            seed_baseline_drones(db, registry_map, overwrite=False)
+        if px4_dir is None:
+            with db_manager.SessionLocal() as db:
+                seed_baseline_drones(db, registry_map, overwrite=False)
 
         # 3) Load or auto-train Isolation Forest model if missing
         anomaly_detector = AnomalyDetector(
@@ -82,6 +93,12 @@ def create_app(
             dt_seconds=resolved_dt,
         )
 
+        if px4_dir is not None:
+            from px4_lab.controller import Observer
+
+            sim_controller = Observer(processor, session, replay, port)
+            app.state.observation_file = session / "observations.csv"
+
         app.state.db_manager = db_manager
         app.state.registry_map = registry_map
         app.state.pipeline = pipeline
@@ -93,7 +110,10 @@ def create_app(
         try:
             yield
         finally:
-            sim_controller.stop()
+            if px4_dir is not None:
+                sim_controller.close()
+            else:
+                sim_controller.stop()
             await broadcaster.shutdown()
             db_manager.dispose()
 
@@ -130,7 +150,19 @@ def create_app(
     def gps_history(drone_id: str, request: Request):
         return request.app.state.processor.gps_history(drone_id)
 
-    app.include_router(telemetry.router)
+    if px4_dir is None:
+        app.include_router(telemetry.router)
+    else:
+        from fastapi.responses import FileResponse
+
+        @app.get("/api/px4/export.csv")
+        def flight_csv(request: Request):
+            return FileResponse(
+                request.app.state.observation_file,
+                media_type="text/csv",
+                filename="observations.csv",
+            )
+
     app.include_router(drones.router)
     app.include_router(alerts.router)
     app.include_router(stats.router)
