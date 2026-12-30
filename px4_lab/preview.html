@@ -1,0 +1,36 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DroneSOC · PX4 replay</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#050d18;color:#edf5ff;font:16px/1.55 system-ui}main{max-width:980px;padding:24px;margin:auto}header,section,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #243750;padding-bottom:18px}b,small{color:#5de6de;letter-spacing:.09em}h1{letter-spacing:-.04em;font-size:clamp(26px,4vw,42px);margin:25px 0 0}p{color:#a1b6cd;margin:5px 0 17px}article,section div{background:#0c1929;border:1px solid #243750;border-radius:15px;padding:18px}section div{flex:1;min-width:130px}strong{display:block;font-size:24px}article{margin-top:14px}button,select{font:inherit;background:#12273c;color:white;padding:9px 14px;border-radius:9px;border:1px solid #33516b;cursor:pointer}button{background:#5de6de;color:#051623;font-weight:bold}svg{width:100%;display:block}input{width:100%;accent-color:#5de6de}#reason{overflow-wrap:anywhere}#evidence{font:14px/1.7 monospace;color:#b3c9df;white-space:pre-wrap;overflow-wrap:anywhere}footer{font-size:14px;color:#92abc2;margin-top:20px}a{color:#5de6de}
+</style>
+<main><header><b>◈ DRONESOC</b><small>PX4 SITL · RECORDED</small></header>
+<h1>Single drone flight replay</h1>
+<p>Watch a recorded Iris simulation. Choose a test to see what DroneSOC detected on a copy of the flight. No aircraft is connected.</p>
+<section><div>Flight state<strong id=state></strong></div><div>Local height<strong id=alt></strong></div><div>Ground speed<strong id=speed></strong></div><div>Battery<strong id=bat></strong></div></section>
+<article><div class=line><b>HEIGHT · METRES</b><span id=clock></span></div>
+<svg viewBox="0 0 800 200" aria-label="Height over time"><defs><linearGradient id=g x2="0" y2="1"><stop stop-color="#42e7dd" stop-opacity=".3"/><stop offset="1" stop-color="#42e7dd" stop-opacity="0"/></linearGradient></defs><g id=plot></g></svg>
+<input type=range min=0 max=10 value=0 aria-label="Flight sample" id=seek>
+<div class=line><button id=play>Pause</button><select aria-label="Select security check" id=mode><option value=normal>Original recording</option><option value=gps_spoof_jump>GPS jump test</option><option value=unknown_drone>Unknown drone test</option><option value=unauthorized_control>Unlisted controller test</option></select></div></article>
+<article><small>DETECTION EVIDENCE</small><strong id=reason></strong><div id=evidence></div></article>
+<footer>Eleven observations from the <a href="https://github.com/PX4/pyulog/tree/main/test">PX4 pyulog sample</a>. Each test changes one analysis input at the sixth observation. Results are precomputed by the Python detector. A GPS mismatch can also indicate a sensor fault. This recording is separate from the X500 flight test.</footer></main>
+<script>
+const data=__DATA__,el=id=>document.getElementById(id),seek=el('seek'),mode=el('mode'),play=el('play');
+let running=true,timer;
+function draw(){
+ clearTimeout(timer);
+ const rows=data[mode.value],i=+seek.value,r=rows[i],x=v=>45+v.t*36,y=v=>157-v.z*60;
+ const points=rows.map(v=>x(v)+','+y(v)).join(' ');
+ el('plot').innerHTML=[0,1,2].map(n=>'<path stroke="#263d50" d="M45 '+(157-n*60)+'h730"/><text x="12" y="'+(163-n*60)+'" fill="#8caac0">'+n+'</text>').join('')+
+ '<polygon fill="url(#g)" points="45,187 '+points+' 775,187"/><polyline points="'+points+'" stroke="#51ddd5" stroke-width="3" fill="none"/><path stroke="#a8dae5" stroke-dasharray="4 4" d="M'+x(r)+' 10V187"/><circle fill="#fff" stroke="#16b9b3" stroke-width="4" cx="'+x(r)+'" cy="'+y(r)+'" r="7"/>';
+ el('clock').textContent=r.t.toFixed(1)+' / 20.3 s';
+ el('state').textContent=r.landed===1?'On ground':'Airborne';
+ el('alt').textContent=r.z.toFixed(2)+' m';el('speed').textContent=r.speed.toFixed(2)+' m/s';el('bat').textContent=Math.round(r.battery)+'%';
+ const hit=rows.slice(0,i+1).find(v=>v.alerts.length),alert=hit?.alerts[0];
+ el('reason').textContent=alert?alert.type+' · '+hit.t.toFixed(1)+' s':mode.value!=='normal'?'Test at sample 6':'No alert so far';
+ el('reason').style.color=alert?'#ffa678':'#73ead2';
+ el('evidence').textContent=alert?alert.description+'\n'+Object.entries(alert.evidence).filter(([k])=>['reason','residual','threshold','controller_id','drone_id','layers','classifier_score'].includes(k)).map(([k,v])=>k+' = '+v).join('  ·  '):r.gps?'GPS residual '+r.gps.residual.toFixed(2)+' m   /   limit '+r.gps.threshold.toFixed(2)+' m':'Waiting for a second observation';
+ if(i===rows.length-1)running=false;
+ play.textContent=running?'Pause':i===rows.length-1?'Replay':'Play';
+ if(running)timer=setTimeout(()=>{seek.value=i+1;draw()},(rows[i+1].t-r.t)*1000)
+}
+seek.oninput=()=>{running=false;draw()};mode.onchange=()=>{seek.value=mode.value==='normal'?0:5;running=true;draw()};play.onclick=()=>{if(+seek.value===10)seek.value=0;running=!running;draw()};draw();
+</script></html>

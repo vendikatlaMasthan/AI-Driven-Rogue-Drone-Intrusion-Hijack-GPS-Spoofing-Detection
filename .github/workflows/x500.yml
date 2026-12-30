@@ -11,9 +11,11 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        env:
+          GIT_DEFAULT_HASH: sha256
         with:
           persist-credentials: false
-          ref: feature/px4-integration
+          ref: refs/heads/feature/px4-integration
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
