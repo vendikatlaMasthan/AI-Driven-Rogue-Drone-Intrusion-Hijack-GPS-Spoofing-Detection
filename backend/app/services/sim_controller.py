@@ -41,7 +41,9 @@ class SimulatorController:
         )
 
     def _handle_packet(self, packet: dict[str, Any]) -> None:
-        self.processor.process_packet(packet, broadcast=True)
+        self.processor.process_packet(
+            packet, broadcast=True, sim_dt=self.sim.dt_seconds
+        )
 
     def status(self) -> dict[str, Any]:
         return self.sim.status()
@@ -78,13 +80,19 @@ class SimulatorController:
         self.broadcaster.publish("status", st)
         return {"status": st, "drones": len(drones_data), "alerts": 0}
 
-    def inject_scenario(self, name: str, drone_id: str | None = None) -> dict[str, Any]:
+    def inject_scenario(
+        self, name: str, drone_id: str | None = None, **options
+    ) -> dict[str, Any]:
         canonical = SCENARIO_ALIASES.get(name.strip().lower())
         if canonical is None:
             valid_list = ", ".join(sorted(SCENARIO_ALIASES.keys()))
-            raise ValueError(f"Unknown scenario '{name}'. Valid names/aliases: {valid_list}")
+            raise ValueError(
+                f"Unknown scenario '{name}'. Valid names/aliases: {valid_list}"
+            )
 
-        target, packets = self.sim.inject_scenario(canonical, drone_id=drone_id)
+        target, packets = self.sim.inject_scenario(
+            canonical, drone_id=drone_id, **options
+        )
         st = self.status()
         self.broadcaster.publish("status", st)
         return {

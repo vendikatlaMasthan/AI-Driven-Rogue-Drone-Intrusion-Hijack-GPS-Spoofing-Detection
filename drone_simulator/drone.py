@@ -38,8 +38,12 @@ class SimulatedDrone:
         self.registered: bool = registered
         self.home_controller: str = spec["home_station"]
         self.home_station_pos = home_station_pos
-        self.authorized_controllers: list[str] = list(spec.get("authorized_controllers", []))
-        self.controller_secrets: dict[str, str] = dict(spec.get("controller_secrets", {}))
+        self.authorized_controllers: list[str] = list(
+            spec.get("authorized_controllers", [])
+        )
+        self.controller_secrets: dict[str, str] = dict(
+            spec.get("controller_secrets", {})
+        )
 
         self.max_speed_mps: float = float(spec.get("max_speed_mps", 20.0))
         self.cruise_speed_mps: float = float(spec.get("cruise_speed_mps", 11.0))
@@ -49,6 +53,8 @@ class SimulatedDrone:
             (float(w[0]), float(w[1])) for w in spec["waypoints"]
         ]
         self._rng = rng
+        self._sensor_rng = random.Random(str(rng.getstate()) + self.drone_id)
+        self._baro_bias = 0.0
 
         # Mutable flight state
         self.lat: float = self.waypoints[0][0]
@@ -56,7 +62,9 @@ class SimulatedDrone:
         self.alt_m: float = self.cruise_altitude_m
         self.waypoint_idx: int = 1 % len(self.waypoints)
         target_lat, target_lon = self.waypoints[self.waypoint_idx]
-        self.heading_deg: float = bearing_deg(self.lat, self.lon, target_lat, target_lon)
+        self.heading_deg: float = bearing_deg(
+            self.lat, self.lon, target_lat, target_lon
+        )
         self.speed_mps: float = self.cruise_speed_mps
         heading_rad = math.radians(self.heading_deg)
         self.prev_vel_n: float = self.speed_mps * math.cos(heading_rad)
@@ -70,7 +78,9 @@ class SimulatedDrone:
         self.scenario = ScenarioState(name="normal" if registered else "unknown_drone")
         self.enabled: bool = registered
 
-    def set_scenario(self, scenario_name: str, duration_ticks: int | None = None) -> None:
+    def set_scenario(
+        self, scenario_name: str, duration_ticks: int | None = None, **options
+    ) -> None:
         if scenario_name == "normal":
             self.scenario = ScenarioState(name="normal", ticks_remaining=0)
             return
@@ -85,9 +95,12 @@ class SimulatedDrone:
             name=scenario_name,
             ticks_remaining=ticks,
             cached_command=cached,
+            extra=options,
         )
 
-    def _step_physics(self, dt_seconds: float) -> tuple[float, float, float, float, float, float, float]:
+    def _step_physics(
+        self, dt_seconds: float
+    ) -> tuple[float, float, float, float, float, float, float]:
         """Advance drone position along patrol waypoints with turn-rate limits."""
         target_lat, target_lon = self.waypoints[self.waypoint_idx]
         dist_to_wp = haversine_m(self.lat, self.lon, target_lat, target_lon)
@@ -137,7 +150,9 @@ class SimulatedDrone:
         self.prev_vel_n, self.prev_vel_e, self.prev_vel_d = vel_n, vel_e, vel_d
 
         # Battery drain (cycles gently back up to 96% only in long demo runs)
-        self.battery_pct = max(0.0, self.battery_pct - BATTERY_DRAIN_PCT_PER_SEC * dt_seconds)
+        self.battery_pct = max(
+            0.0, self.battery_pct - BATTERY_DRAIN_PCT_PER_SEC * dt_seconds
+        )
         if self.battery_pct < 12.0:
             self.battery_pct = 96.0
 
@@ -155,7 +170,9 @@ class SimulatedDrone:
 
     def _build_command(self, timestamp: str) -> dict[str, Any]:
         self.command_seq += 1
-        command_type = "PATROL_HOLD" if self.telemetry_seq % 5 == 0 else "WAYPOINT_UPDATE"
+        command_type = (
+            "PATROL_HOLD" if self.telemetry_seq % 5 == 0 else "WAYPOINT_UPDATE"
+        )
         if self.registered and self.home_controller in self.controller_secrets:
             secret = self.controller_secrets[self.home_controller]
             sig = sign_command(
@@ -185,7 +202,9 @@ class SimulatedDrone:
             "signature": "00" * 32,
         }
 
-    def step(self, dt_seconds: float, timestamp_iso: str | None = None) -> dict[str, Any] | None:
+    def step(
+        self, dt_seconds: float, timestamp_iso: str | None = None
+    ) -> dict[str, Any] | None:
         """Produce one telemetry packet (or None if dropped by comm_loss)."""
         if not self.enabled:
             return None
@@ -201,6 +220,7 @@ class SimulatedDrone:
             self._rng.gauss(0.0, GPS_NOISE_STD_M),
             self._rng.gauss(0.0, GPS_NOISE_STD_M),
         )
+        self._baro_bias += self._sensor_rng.gauss(0, 0.015)
         gps_alt = max(10.0, self.alt_m + self._rng.gauss(0.0, ALT_NOISE_STD_M))
         signal_dbm = self._compute_signal_dbm()
         command = self._build_command(ts)
@@ -209,6 +229,11 @@ class SimulatedDrone:
             "drone_id": self.drone_id,
             "timestamp": ts,
             "telemetry_seq": self.telemetry_seq,
+            "baro_alt_m": round(
+                self.alt_m + self._baro_bias + self._sensor_rng.gauss(0, 0.35), 2
+            ),
+            "compass_deg": round(self.heading_deg + self._sensor_rng.gauss(0, 1.5), 2)
+            % 360,
             "gps": {
                 "lat": round(gps_lat, 6),
                 "lon": round(gps_lon, 6),
@@ -217,16 +242,26 @@ class SimulatedDrone:
                 "hdop": round(clamp(0.95 + self._rng.gauss(0.0, 0.12), 0.7, 1.8), 2),
             },
             "speed_mps": round(self.speed_mps, 2),
-            "heading_deg": round(self.heading_deg, 1),
+            "heading_deg": round(self.heading_deg, 1) % 360,
             "battery_pct": round(self.battery_pct, 2),
             "signal_dbm": signal_dbm,
             "imu": {
-                "vel_north": round(vel_n + self._rng.gauss(0.0, IMU_VEL_NOISE_STD_MPS), 3),
-                "vel_east": round(vel_e + self._rng.gauss(0.0, IMU_VEL_NOISE_STD_MPS), 3),
+                "vel_north": round(
+                    vel_n + self._rng.gauss(0.0, IMU_VEL_NOISE_STD_MPS), 3
+                ),
+                "vel_east": round(
+                    vel_e + self._rng.gauss(0.0, IMU_VEL_NOISE_STD_MPS), 3
+                ),
                 "vel_down": round(vel_d + self._rng.gauss(0.0, 0.08), 3),
-                "accel_x": round(ax + self._rng.gauss(0.0, IMU_ACCEL_NOISE_STD_MPS2), 3),
-                "accel_y": round(ay + self._rng.gauss(0.0, IMU_ACCEL_NOISE_STD_MPS2), 3),
-                "accel_z": round(az + self._rng.gauss(0.0, IMU_ACCEL_NOISE_STD_MPS2), 3),
+                "accel_x": round(
+                    ax + self._rng.gauss(0.0, IMU_ACCEL_NOISE_STD_MPS2), 3
+                ),
+                "accel_y": round(
+                    ay + self._rng.gauss(0.0, IMU_ACCEL_NOISE_STD_MPS2), 3
+                ),
+                "accel_z": round(
+                    az + self._rng.gauss(0.0, IMU_ACCEL_NOISE_STD_MPS2), 3
+                ),
                 "gyro_z": round(gyro_z, 4),
             },
             "command": command,
@@ -242,5 +277,7 @@ class SimulatedDrone:
             valid_command_snapshot=self.last_valid_command,
         )
         if not keep_active:
-            self.scenario = ScenarioState(name="normal" if self.registered else "unknown_drone")
+            self.scenario = ScenarioState(
+                name="normal" if self.registered else "unknown_drone"
+            )
         return out_packet

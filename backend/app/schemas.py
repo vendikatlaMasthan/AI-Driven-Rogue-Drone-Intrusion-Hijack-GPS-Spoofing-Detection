@@ -46,6 +46,8 @@ class TelemetryPacket(BaseModel):
     heading_deg: float = Field(default=0.0, ge=0.0, lt=360.0)
     battery_pct: float = Field(..., ge=0.0, le=100.0)
     signal_dbm: float = Field(..., ge=-140.0, le=20.0)
+    baro_alt_m: float | None = Field(None, allow_inf_nan=False)
+    compass_deg: float | None = Field(None, ge=0, lt=360)
     imu: IMUData
     command: CommandData
 
@@ -55,6 +57,8 @@ class AlertPatchRequest(BaseModel):
 
 
 class ScenarioRequest(BaseModel):
+    rate_mps: float | None = Field(None, gt=0, le=100)
+    size_m: float | None = Field(None, gt=0, le=1000)
     drone_id: str | None = Field(default=None, max_length=32)
 
 

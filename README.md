@@ -120,3 +120,35 @@ Open **http://localhost:5173** for the dashboard and **http://localhost:8000/doc
   - Vite 5 requires Node.js `>=18`. Check `node --version` and upgrade via `nvm` or nodejs.org if needed.
 - **Dashboard shows "Demo mode" (orange):**
   - The FastAPI server on port `8000` is not running or unreachable; start it with `./run_backend.sh` and the WebSocket will auto-reconnect.
+
+## GPS integrity upgrade
+
+With the project virtual environment active and requirements installed, use these commands from the repository root.
+
+```bash
+python -m ai_engine.train_gps_model
+python -m ai_engine.evaluate_gps
+python -m pytest -q tests
+npm ci
+npm run build
+```
+
+The bundled GPS model is trained with scikit-learn 1.6.1. Retraining replaces it and the example CSV. Restart the backend after retraining. The existing Isolation Forest continues to report general behavioural anomalies separately.
+
+### Live demo
+
+Start the backend and dashboard as above. Wait for several normal fixes before using Simulation Deck. Choose GPS Stealth Drift, GPS Freeze or GPS Altitude Spoof. Open the target aircraft for the GPS integrity chart, then expand Evidence under Alerts. In live mode the chart polls GET /api/gps/{drone_id}/residuals every two seconds. It shows up to 100 innovations and the Kalman limit in metres. Other layers may trigger below that line. Reset between runs to clear detector memory and the 30-second alert deduplication window.
+
+POST /api/simulator/scenario/gps_spoof_stealth accepts an optional JSON body such as `{"rate_mps":0.5,"drone_id":"DRN-003"}`. The drift scenario uses the same parameter. Jump and altitude scenarios accept size_m in metres. Freeze holds latitude and longitude at the first affected fix. All changes are local simulated numbers. No external GPS signals are generated.
+
+### Detection and evaluation
+
+A position Kalman filter uses integrated IMU velocity to predict the next GPS fix. The innovation covariance sets a two-dimensional chi-square limit for the normalized innovation squared (NIS). Two-sided CUSUMs track persistent errors along both axes. Checks compare GPS motion, compass, acceleration, jerk and barometric altitude. Gradient boosting scores those features using a trailing five-score median. The combined detector accepts rules, NIS, CUSUM or consistency alerts directly. A classifier-only vote needs CUSUM at 80% of its limit. Simulation advances by physical ticks while the interface uses wall-clock timestamps.
+
+The [training CSV](dataset/gps_training.csv) contains 10,680 labelled synthetic intervals, including the pre-event portions. Training also regenerates 35,880 clean intervals using six drones per seed. No real GNSS recordings are included. Labels, satellite counts and HDOP are excluded from model inputs.
+
+* Seeds 1–20 train the model. Seeds 21–30 calibrate CUSUM and thresholds, targeting no normal validation alerts. The nominal NIS tail probability is 0.000001.
+* [Benchmark table](reports/gps_evaluation.md) and [raw results](reports/gps_evaluation.json) use seeds 31–50 only. Each scenario has 30 warmup ticks and 60 affected ticks at 2 seconds per tick. The first affected fix is tick zero. Precision uses a common normal reference of 20 flights with 299 scored intervals each. Recall measures affected packets. A detected run requires at least one alert. Metrics precede backend deduplication.
+* Five scenarios give 100 attack runs. Seven sweep rates give 140 runs, reusing seeds and the default 0.5 m/s traces. The sweep is excluded from pooled results. The combined detector missed every 0.1 m/s run over 120 seconds. Zero observed false alarms cannot guarantee zero under different conditions.
+* Development exposed classifier false positives on seeds 31–50 and motivated the corroboration rule. Treat those results as regression benchmarks. A separate check using seeds 51–70 gave 100/100 detected runs and 95.7% packet recall without observed false positives on 5,980 reference intervals.
+* [Confusion matrix](reports/gps_confusion.png) shows the combined detector. [Precision–recall curve](reports/gps_pr.png) shows the continuous classifier score. Sensor faults or timing errors can also create inconsistent readings. Alerts indicate possible spoofing and require investigation.

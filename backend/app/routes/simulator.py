@@ -37,6 +37,12 @@ def simulator_inject_scenario(
 ):
     drone_id = body.drone_id if body else None
     try:
-        return request.app.state.sim_controller.inject_scenario(name, drone_id=drone_id)
+        return request.app.state.sim_controller.inject_scenario(
+            name,
+            drone_id=drone_id,
+            **(
+                body.model_dump(exclude_none=True, exclude={"drone_id"}) if body else {}
+            ),
+        )
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc

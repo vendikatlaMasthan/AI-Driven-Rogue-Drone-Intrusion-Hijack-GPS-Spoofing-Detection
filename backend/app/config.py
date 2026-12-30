@@ -8,9 +8,13 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 BACKEND_DIR = PROJECT_ROOT / "backend"
 
-DEFAULT_DB_PATH = Path(os.environ.get("DRONESOC_DB_PATH", str(BACKEND_DIR / "dronesoc.db")))
+DEFAULT_DB_PATH = Path(
+    os.environ.get("DRONESOC_DB_PATH", str(BACKEND_DIR / "dronesoc.db"))
+)
 REGISTRY_PATH = Path(
-    os.environ.get("DRONESOC_REGISTRY_PATH", str(PROJECT_ROOT / "dataset" / "drone_registry.json"))
+    os.environ.get(
+        "DRONESOC_REGISTRY_PATH", str(PROJECT_ROOT / "dataset" / "drone_registry.json")
+    )
 )
 MODEL_PATH = Path(
     os.environ.get(
@@ -39,6 +43,9 @@ SCENARIO_ALIASES: dict[str, str] = {
     "gps_spoof_jump": "gps_spoof_jump",
     "spoofing": "gps_spoof_jump",
     "gps_spoof_drift": "gps_spoof_drift",
+    "gps_spoof_altitude": "gps_spoof_altitude",
+    "gps_spoof_freeze": "gps_spoof_freeze",
+    "gps_spoof_stealth": "gps_spoof_stealth",
     "unauthorized_control": "unauthorized_control",
     "unauthorized": "unauthorized_control",
     "control_replay": "control_replay",

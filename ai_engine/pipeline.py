@@ -43,7 +43,7 @@ class DetectionPipeline:
             clean["gps"] = gps_clean
         return clean
 
-    def process(self, packet: dict[str, Any]) -> list[dict[str, Any]]:
+    def process(self, packet: dict[str, Any], sim_dt=None) -> list[dict[str, Any]]:
         """Process one telemetry packet and return a list of structured findings."""
         clean = self._sanitize_for_detectors(packet)
         findings: list[dict[str, Any]] = []
@@ -61,7 +61,18 @@ class DetectionPipeline:
             findings.append(auth_finding)
 
         # 3) GPS spoofing check (jump + rolling drift)
-        gps_finding = self.gps_checker.check(clean, entry)
+        gps_packet = clean
+        if sim_dt is not None:
+            # Injecting advances physics one tick even if wall time barely changes.
+            from datetime import datetime, timezone
+
+            tick = clean["telemetry_seq"] * sim_dt
+            gps_packet = dict(
+                clean,
+                timestamp=datetime.fromtimestamp(tick, timezone.utc).isoformat(),
+                display_time=clean["timestamp"],
+            )
+        gps_finding = self.gps_checker.check(gps_packet, entry)
         if gps_finding is not None:
             findings.append(gps_finding)
 

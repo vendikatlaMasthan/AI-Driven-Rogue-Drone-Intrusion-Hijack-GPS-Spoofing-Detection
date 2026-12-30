@@ -25,7 +25,9 @@ class BackgroundSimulator:
     ) -> None:
         self.dt_seconds = dt_seconds
         self.on_packet = on_packet
-        self.fleet = DroneFleet(registry_path=registry_path, seed=seed, dt_seconds=dt_seconds)
+        self.fleet = DroneFleet(
+            registry_path=registry_path, seed=seed, dt_seconds=dt_seconds
+        )
         self._lock = threading.RLock()
         self._stop_event = threading.Event()
         self._thread: threading.Thread | None = None
@@ -44,7 +46,9 @@ class BackgroundSimulator:
                 return
             self._stop_event.clear()
             self.is_running = True
-            self._thread = threading.Thread(target=self._run_loop, name="dronesoc-sim", daemon=True)
+            self._thread = threading.Thread(
+                target=self._run_loop, name="dronesoc-sim", daemon=True
+            )
             self._thread.start()
 
     def stop(self) -> None:
@@ -60,14 +64,26 @@ class BackgroundSimulator:
             self.fleet.reset(include_rogue_active=False)
             self.packets_emitted = 0
             self.last_tick_at = datetime.now(timezone.utc).isoformat()
-            self.active_scenario = {"name": "normal", "drone_id": None, "timestamp": self.last_tick_at}
+            self.active_scenario = {
+                "name": "normal",
+                "drone_id": None,
+                "timestamp": self.last_tick_at,
+            }
 
-    def inject_scenario(self, scenario_name: str, drone_id: str | None = None) -> tuple[str, list[dict]]:
+    def inject_scenario(
+        self, scenario_name: str, drone_id: str | None = None, **options
+    ) -> tuple[str, list[dict]]:
         """Inject a scenario and immediately step one tick so the UI reacts instantly."""
         with self._lock:
-            target = self.fleet.inject_scenario(scenario_name, drone_id=drone_id)
+            target = self.fleet.inject_scenario(
+                scenario_name, drone_id=drone_id, **options
+            )
             now_iso = datetime.now(timezone.utc).isoformat()
-            self.active_scenario = {"name": scenario_name, "drone_id": target, "timestamp": now_iso}
+            self.active_scenario = {
+                "name": scenario_name,
+                "drone_id": target,
+                "timestamp": now_iso,
+            }
             packets = self.fleet.step(advance_real_clock=True)
             self.last_tick_at = now_iso
             self.packets_emitted += len(packets)
@@ -77,7 +93,9 @@ class BackgroundSimulator:
                 try:
                     self.on_packet(pkt)
                 except Exception:
-                    logger.exception("Error processing injected packet for %s", pkt.get("drone_id"))
+                    logger.exception(
+                        "Error processing injected packet for %s", pkt.get("drone_id")
+                    )
         return target, packets
 
     def step_once(self) -> list[dict]:
@@ -90,7 +108,9 @@ class BackgroundSimulator:
                 try:
                     self.on_packet(pkt)
                 except Exception:
-                    logger.exception("Error processing simulator packet for %s", pkt.get("drone_id"))
+                    logger.exception(
+                        "Error processing simulator packet for %s", pkt.get("drone_id")
+                    )
         return packets
 
     def status(self) -> dict:
@@ -100,7 +120,8 @@ class BackgroundSimulator:
                 "tick_count": self.fleet.tick_count,
                 "tick_interval_ms": int(self.dt_seconds * 1000),
                 "packets_emitted": self.packets_emitted,
-                "last_updated": self.last_tick_at or datetime.now(timezone.utc).isoformat(),
+                "last_updated": self.last_tick_at
+                or datetime.now(timezone.utc).isoformat(),
                 "active_scenario": dict(self.active_scenario),
             }
 

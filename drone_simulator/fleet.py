@@ -122,6 +122,7 @@ class DroneFleet:
         scenario_name: str,
         drone_id: str | None = None,
         duration_ticks: int | None = None,
+        **options,
     ) -> str:
         """Inject a scenario immediately; returns the target drone ID (or 'ALL')."""
         if scenario_name not in VALID_SCENARIOS:
@@ -152,7 +153,9 @@ class DroneFleet:
         if target not in self.drones or not self.drones[target].registered:
             target = DEFAULT_SCENARIO_TARGETS[scenario_name]
         self.drones[target].enabled = True
-        self.drones[target].set_scenario(scenario_name, duration_ticks=duration_ticks)
+        self.drones[target].set_scenario(
+            scenario_name, duration_ticks=duration_ticks, **options
+        )
         return target
 
     def step(self, advance_real_clock: bool = True) -> list[dict[str, Any]]:

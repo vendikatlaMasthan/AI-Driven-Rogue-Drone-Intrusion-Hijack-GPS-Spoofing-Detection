@@ -31,6 +31,14 @@ const SCENARIO_ICONS = {
 };
 
 const EXTRA_LIVE_SCENARIOS = [
+  ...[
+    ["stealth", "GPS Stealth Drift", "DRN-003", "Accumulates 0.5 metres of position bias per second."],
+    ["freeze", "GPS Freeze", "DRN-004", "Holds the GPS fix while the aircraft continues to move."],
+    ["altitude", "GPS Altitude Spoof", "DRN-005", "Offsets GPS altitude by 40 metres while the barometer remains independent."],
+  ].map(([key, label, targetDroneId, description]) => ({
+    id: "gps_spoof_" + key, label, targetDroneId, description,
+    accent: "orange", alertType: "GPS Spoofing", severity: "High",
+  })),
   {
     id: 'replay',
     label: 'Replay Attack',

@@ -1,3 +1,4 @@
+import { GPSIntegrity } from '../components/charts/GPSIntegrity';
 import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
@@ -268,6 +269,8 @@ export function DroneDetails() {
           />
         </div>
       </div>
+
+      {isLiveBackend && <GPSIntegrity key={drone.id} id={drone.id} />}
 
       {/* Flight History Chart + Security Events Timeline */}
       <section className="grid grid-cols-1 gap-4 lg:grid-cols-12">

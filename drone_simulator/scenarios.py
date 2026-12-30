@@ -53,23 +53,45 @@ def apply_scenario_to_packet(
         # Physically impossible instant GNSS jump (320m - 520m) while IMU stays nominal.
         jump_north = rng.choice([-1.0, 1.0]) * rng.uniform(260.0, 420.0)
         jump_east = rng.choice([-1.0, 1.0]) * rng.uniform(220.0, 380.0)
+        if "size_m" in scenario.extra:
+            jump_north, jump_east = (
+                0.8 * scenario.extra["size_m"],
+                0.6 * scenario.extra["size_m"],
+            )
         spoof_lat, spoof_lon = offset_latlon(
             packet["gps"]["lat"], packet["gps"]["lon"], jump_north, jump_east
         )
         packet["gps"]["lat"] = round(spoof_lat, 6)
         packet["gps"]["lon"] = round(spoof_lon, 6)
-        packet["gps"]["alt_m"] = round(packet["gps"]["alt_m"] + rng.uniform(35.0, 65.0), 2)
+        packet["gps"]["alt_m"] = round(
+            packet["gps"]["alt_m"] + rng.uniform(35.0, 65.0), 2
+        )
         packet["gps"]["hdop"] = round(rng.uniform(0.2, 0.45), 2)
         packet["gps"]["satellites"] = int(rng.randint(14, 18))
         packet["truth"] = {"scenario": "gps_spoof_jump", "is_attack": True}
 
-    elif name == "gps_spoof_drift":
-        # Gradual synthetic drift (14 m/s cumulative offset) invisible to single-step jump threshold
-        # but caught by rolling dead-reckoning residual.
-        step_n = 11.0 * dt_seconds
-        step_e = 9.0 * dt_seconds
+    elif name == "gps_spoof_freeze":
+        gps = packet["gps"]
+        gps["lat"], gps["lon"] = scenario.extra.setdefault(
+            "fixed", (gps["lat"], gps["lon"])
+        )
+        packet["truth"] = {"scenario": name, "is_attack": True}
+
+    elif name == "gps_spoof_altitude":
+        packet["gps"]["alt_m"] += scenario.extra.get("size_m", 40)
+        packet["truth"] = {"scenario": name, "is_attack": True}
+
+    elif name in ("gps_spoof_drift", "gps_spoof_stealth"):
+        rate = scenario.extra.get("rate_mps", 0.5 if name.endswith("stealth") else 14.2)
+        step_n = 0.8 * rate * dt_seconds
+        step_e = 0.6 * rate * dt_seconds
         scenario.drift_north_m += step_n
         scenario.drift_east_m += step_e
+        if "size_m" in scenario.extra:
+            jump_north, jump_east = (
+                0.8 * scenario.extra["size_m"],
+                0.6 * scenario.extra["size_m"],
+            )
         spoof_lat, spoof_lon = offset_latlon(
             packet["gps"]["lat"],
             packet["gps"]["lon"],
@@ -79,11 +101,11 @@ def apply_scenario_to_packet(
         packet["gps"]["lat"] = round(spoof_lat, 6)
         packet["gps"]["lon"] = round(spoof_lon, 6)
         packet["gps"]["hdop"] = round(rng.uniform(0.45, 0.7), 2)
-        packet["truth"] = {"scenario": "gps_spoof_drift", "is_attack": True}
+        packet["truth"] = {"scenario": name, "is_attack": True}
 
     elif name == "unauthorized_control":
         # Alternate between unknown controller ID and tampered HMAC signature.
-        use_bad_sig = (scenario.ticks_elapsed % 2 == 0)
+        use_bad_sig = scenario.ticks_elapsed % 2 == 0
         cmd = packet["command"]
         if use_bad_sig:
             # Valid controller ID, forged signature
@@ -121,7 +143,9 @@ def apply_scenario_to_packet(
     elif name == "abnormal_speed":
         # Speed boost is applied directly in SimulatedDrone._step_physics so true position,
         # GPS, and IMU remain physically consistent (no false GPS spoofing mismatch).
-        packet["imu"]["accel_x"] = round(packet["imu"]["accel_x"] + rng.uniform(0.6, 1.4), 3)
+        packet["imu"]["accel_x"] = round(
+            packet["imu"]["accel_x"] + rng.uniform(0.6, 1.4), 3
+        )
         packet["truth"] = {"scenario": "abnormal_speed", "is_attack": True}
 
     elif name == "comm_loss":

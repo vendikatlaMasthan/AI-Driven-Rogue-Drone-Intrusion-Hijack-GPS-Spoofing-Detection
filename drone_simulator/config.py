@@ -23,9 +23,12 @@ BATTERY_DRAIN_PCT_PER_SEC = 0.015
 # Default duration (ticks) for auto-expiring injected scenarios (0 = persistent until cleared)
 DEFAULT_SCENARIO_TICKS = {
     "normal": 0,
-    "unknown_drone": 0,       # stays active until cleared by normal/reset
+    "unknown_drone": 0,  # stays active until cleared by normal/reset
     "gps_spoof_jump": 15,
     "gps_spoof_drift": 30,
+    "gps_spoof_altitude": 90,
+    "gps_spoof_freeze": 90,
+    "gps_spoof_stealth": 90,
     "unauthorized_control": 12,
     "control_replay": 10,
     "abnormal_speed": 12,
@@ -40,6 +43,9 @@ DEFAULT_SCENARIO_TARGETS = {
     "unknown_drone": ROGUE_DRONE_ID,
     "gps_spoof_jump": "DRN-002",
     "gps_spoof_drift": "DRN-003",
+    "gps_spoof_altitude": "DRN-005",
+    "gps_spoof_freeze": "DRN-004",
+    "gps_spoof_stealth": "DRN-003",
     "unauthorized_control": "DRN-005",
     "control_replay": "DRN-004",
     "abnormal_speed": "DRN-001",

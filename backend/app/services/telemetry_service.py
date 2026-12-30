@@ -43,6 +43,10 @@ class TelemetryProcessor:
         self.broadcaster = broadcaster
         self._lock = threading.RLock()
 
+    def gps_history(self, drone_id: str):
+        with self._lock:
+            return list(self.pipeline.gps_checker.history.get(drone_id, ()))
+
     def reset_detectors(self) -> None:
         with self._lock:
             self.pipeline.reset()
@@ -66,14 +70,16 @@ class TelemetryProcessor:
             )
         )
 
-    def process_packet(self, raw_packet: dict[str, Any], broadcast: bool = True) -> dict[str, Any]:
+    def process_packet(
+        self, raw_packet: dict[str, Any], broadcast: bool = True, sim_dt=None
+    ) -> dict[str, Any]:
         """Strip truth, run rules + Isolation Forest, persist state & alerts, and broadcast."""
         clean_packet = strip_truth(raw_packet)
         drone_id = str(clean_packet["drone_id"])
 
         with self._lock:
             # Rule-based pipeline runs first; never reads truth, hdop, or satellites.
-            rule_findings = self.pipeline.process(clean_packet)
+            rule_findings = self.pipeline.process(clean_packet, sim_dt=sim_dt)
             registry_entry = self.pipeline.registry_checker.get_entry(drone_id)
 
             # Isolation Forest adds anomaly score; never overrides rule-based alerts.

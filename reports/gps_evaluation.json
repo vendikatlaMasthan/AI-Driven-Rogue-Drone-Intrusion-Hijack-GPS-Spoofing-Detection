@@ -1,0 +1,1701 @@
+{
+  "seeds": [
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50
+  ],
+  "normal_runs": 20,
+  "normal_intervals": 5980,
+  "thresholds": {
+    "alpha": 1e-06,
+    "limit": 27.631021115928547,
+    "k": 0.6,
+    "h": 12.449835221536805,
+    "threshold": 0.9
+  },
+  "types": {
+    "jump": {
+      "rules": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 20,
+        "runs": 20,
+        "detection_rate": 1.0,
+        "mean_ticks": 0,
+        "mean_seconds": 0,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            0,
+            1200
+          ]
+        ]
+      },
+      "kalman": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 20,
+        "runs": 20,
+        "detection_rate": 1.0,
+        "mean_ticks": 0,
+        "mean_seconds": 0,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            0,
+            1200
+          ]
+        ]
+      },
+      "cusum": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 20,
+        "runs": 20,
+        "detection_rate": 1.0,
+        "mean_ticks": 0,
+        "mean_seconds": 0,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            0,
+            1200
+          ]
+        ]
+      },
+      "consistency": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 20,
+        "runs": 20,
+        "detection_rate": 1.0,
+        "mean_ticks": 0,
+        "mean_seconds": 0,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            0,
+            1200
+          ]
+        ]
+      },
+      "classifier": {
+        "precision": 0.9863945578231292,
+        "recall": 0.9666666666666667,
+        "f1": 0.9764309764309764,
+        "false_alarms_per_1000": 2.6755852842809364,
+        "detected_runs": 20,
+        "runs": 20,
+        "detection_rate": 1.0,
+        "mean_ticks": 2,
+        "mean_seconds": 4,
+        "matrix": [
+          [
+            5964,
+            16
+          ],
+          [
+            40,
+            1160
+          ]
+        ]
+      },
+      "combined": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 20,
+        "runs": 20,
+        "detection_rate": 1.0,
+        "mean_ticks": 0,
+        "mean_seconds": 0,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            0,
+            1200
+          ]
+        ]
+      }
+    },
+    "drift": {
+      "rules": {
+        "precision": 1.0,
+        "recall": 0.98,
+        "f1": 0.98989898989899,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 20,
+        "runs": 20,
+        "detection_rate": 1.0,
+        "mean_ticks": 1.2,
+        "mean_seconds": 2.4,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            24,
+            1176
+          ]
+        ]
+      },
+      "kalman": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 20,
+        "runs": 20,
+        "detection_rate": 1.0,
+        "mean_ticks": 0,
+        "mean_seconds": 0,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            0,
+            1200
+          ]
+        ]
+      },
+      "cusum": {
+        "precision": 1.0,
+        "recall": 0.9958333333333333,
+        "f1": 0.9979123173277662,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 20,
+        "runs": 20,
+        "detection_rate": 1.0,
+        "mean_ticks": 0.25,
+        "mean_seconds": 0.5,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            5,
+            1195
+          ]
+        ]
+      },
+      "consistency": {
+        "precision": 1.0,
+        "recall": 0.41333333333333333,
+        "f1": 0.5849056603773585,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 20,
+        "runs": 20,
+        "detection_rate": 1.0,
+        "mean_ticks": 25.2,
+        "mean_seconds": 50.4,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            704,
+            496
+          ]
+        ]
+      },
+      "classifier": {
+        "precision": 0.9863945578231292,
+        "recall": 0.9666666666666667,
+        "f1": 0.9764309764309764,
+        "false_alarms_per_1000": 2.6755852842809364,
+        "detected_runs": 20,
+        "runs": 20,
+        "detection_rate": 1.0,
+        "mean_ticks": 2,
+        "mean_seconds": 4,
+        "matrix": [
+          [
+            5964,
+            16
+          ],
+          [
+            40,
+            1160
+          ]
+        ]
+      },
+      "combined": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 20,
+        "runs": 20,
+        "detection_rate": 1.0,
+        "mean_ticks": 0,
+        "mean_seconds": 0,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            0,
+            1200
+          ]
+        ]
+      }
+    },
+    "stealth": {
+      "rules": {
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 0,
+        "runs": 20,
+        "detection_rate": 0.0,
+        "mean_ticks": null,
+        "mean_seconds": null,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            1200,
+            0
+          ]
+        ]
+      },
+      "kalman": {
+        "precision": 1.0,
+        "recall": 0.0008333333333333334,
+        "f1": 0.0016652789342214821,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 1,
+        "runs": 20,
+        "detection_rate": 0.05,
+        "mean_ticks": 8,
+        "mean_seconds": 16,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            1199,
+            1
+          ]
+        ]
+      },
+      "cusum": {
+        "precision": 1.0,
+        "recall": 0.7825,
+        "f1": 0.8779803646563815,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 20,
+        "runs": 20,
+        "detection_rate": 1.0,
+        "mean_ticks": 13.05,
+        "mean_seconds": 26.1,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            261,
+            939
+          ]
+        ]
+      },
+      "consistency": {
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 0,
+        "runs": 20,
+        "detection_rate": 0.0,
+        "mean_ticks": null,
+        "mean_seconds": null,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            1200,
+            0
+          ]
+        ]
+      },
+      "classifier": {
+        "precision": 0.9840954274353877,
+        "recall": 0.825,
+        "f1": 0.8975521305530372,
+        "false_alarms_per_1000": 2.6755852842809364,
+        "detected_runs": 20,
+        "runs": 20,
+        "detection_rate": 1.0,
+        "mean_ticks": 10.5,
+        "mean_seconds": 21.0,
+        "matrix": [
+          [
+            5964,
+            16
+          ],
+          [
+            210,
+            990
+          ]
+        ]
+      },
+      "combined": {
+        "precision": 1.0,
+        "recall": 0.815,
+        "f1": 0.8980716253443526,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 20,
+        "runs": 20,
+        "detection_rate": 1.0,
+        "mean_ticks": 11.1,
+        "mean_seconds": 22.2,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            222,
+            978
+          ]
+        ]
+      }
+    },
+    "freeze": {
+      "rules": {
+        "precision": 1.0,
+        "recall": 0.9491666666666667,
+        "f1": 0.9739204788371099,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 20,
+        "runs": 20,
+        "detection_rate": 1.0,
+        "mean_ticks": 3.05,
+        "mean_seconds": 6.1,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            61,
+            1139
+          ]
+        ]
+      },
+      "kalman": {
+        "precision": 1.0,
+        "recall": 0.9833333333333333,
+        "f1": 0.9915966386554622,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 20,
+        "runs": 20,
+        "detection_rate": 1.0,
+        "mean_ticks": 1,
+        "mean_seconds": 2,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            20,
+            1180
+          ]
+        ]
+      },
+      "cusum": {
+        "precision": 1.0,
+        "recall": 0.9675,
+        "f1": 0.9834815756035579,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 20,
+        "runs": 20,
+        "detection_rate": 1.0,
+        "mean_ticks": 1.95,
+        "mean_seconds": 3.9,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            39,
+            1161
+          ]
+        ]
+      },
+      "consistency": {
+        "precision": 1.0,
+        "recall": 0.9833333333333333,
+        "f1": 0.9915966386554622,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 20,
+        "runs": 20,
+        "detection_rate": 1.0,
+        "mean_ticks": 1,
+        "mean_seconds": 2,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            20,
+            1180
+          ]
+        ]
+      },
+      "classifier": {
+        "precision": 0.9861471861471861,
+        "recall": 0.9491666666666667,
+        "f1": 0.9673036093418259,
+        "false_alarms_per_1000": 2.6755852842809364,
+        "detected_runs": 20,
+        "runs": 20,
+        "detection_rate": 1.0,
+        "mean_ticks": 3.05,
+        "mean_seconds": 6.1,
+        "matrix": [
+          [
+            5964,
+            16
+          ],
+          [
+            61,
+            1139
+          ]
+        ]
+      },
+      "combined": {
+        "precision": 1.0,
+        "recall": 0.9833333333333333,
+        "f1": 0.9915966386554622,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 20,
+        "runs": 20,
+        "detection_rate": 1.0,
+        "mean_ticks": 1,
+        "mean_seconds": 2,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            20,
+            1180
+          ]
+        ]
+      }
+    },
+    "altitude": {
+      "rules": {
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 0,
+        "runs": 20,
+        "detection_rate": 0.0,
+        "mean_ticks": null,
+        "mean_seconds": null,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            1200,
+            0
+          ]
+        ]
+      },
+      "kalman": {
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 0,
+        "runs": 20,
+        "detection_rate": 0.0,
+        "mean_ticks": null,
+        "mean_seconds": null,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            1200,
+            0
+          ]
+        ]
+      },
+      "cusum": {
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 0,
+        "runs": 20,
+        "detection_rate": 0.0,
+        "mean_ticks": null,
+        "mean_seconds": null,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            1200,
+            0
+          ]
+        ]
+      },
+      "consistency": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 20,
+        "runs": 20,
+        "detection_rate": 1.0,
+        "mean_ticks": 0,
+        "mean_seconds": 0,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            0,
+            1200
+          ]
+        ]
+      },
+      "classifier": {
+        "precision": 0.9863481228668942,
+        "recall": 0.9633333333333334,
+        "f1": 0.9747048903878583,
+        "false_alarms_per_1000": 2.6755852842809364,
+        "detected_runs": 20,
+        "runs": 20,
+        "detection_rate": 1.0,
+        "mean_ticks": 2,
+        "mean_seconds": 4,
+        "matrix": [
+          [
+            5964,
+            16
+          ],
+          [
+            44,
+            1156
+          ]
+        ]
+      },
+      "combined": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 20,
+        "runs": 20,
+        "detection_rate": 1.0,
+        "mean_ticks": 0,
+        "mean_seconds": 0,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            0,
+            1200
+          ]
+        ]
+      }
+    }
+  },
+  "sweep": {
+    "0.1": {
+      "rules": {
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 0,
+        "runs": 20,
+        "detection_rate": 0.0,
+        "mean_ticks": null,
+        "mean_seconds": null,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            1200,
+            0
+          ]
+        ]
+      },
+      "kalman": {
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 0,
+        "runs": 20,
+        "detection_rate": 0.0,
+        "mean_ticks": null,
+        "mean_seconds": null,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            1200,
+            0
+          ]
+        ]
+      },
+      "cusum": {
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 0,
+        "runs": 20,
+        "detection_rate": 0.0,
+        "mean_ticks": null,
+        "mean_seconds": null,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            1200,
+            0
+          ]
+        ]
+      },
+      "consistency": {
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 0,
+        "runs": 20,
+        "detection_rate": 0.0,
+        "mean_ticks": null,
+        "mean_seconds": null,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            1200,
+            0
+          ]
+        ]
+      },
+      "classifier": {
+        "precision": 0.4074074074074074,
+        "recall": 0.009166666666666667,
+        "f1": 0.017929910350448247,
+        "false_alarms_per_1000": 2.6755852842809364,
+        "detected_runs": 3,
+        "runs": 20,
+        "detection_rate": 0.15,
+        "mean_ticks": 42,
+        "mean_seconds": 84,
+        "matrix": [
+          [
+            5964,
+            16
+          ],
+          [
+            1189,
+            11
+          ]
+        ]
+      },
+      "combined": {
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 0,
+        "runs": 20,
+        "detection_rate": 0.0,
+        "mean_ticks": null,
+        "mean_seconds": null,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            1200,
+            0
+          ]
+        ]
+      }
+    },
+    "0.25": {
+      "rules": {
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 0,
+        "runs": 20,
+        "detection_rate": 0.0,
+        "mean_ticks": null,
+        "mean_seconds": null,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            1200,
+            0
+          ]
+        ]
+      },
+      "kalman": {
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 0,
+        "runs": 20,
+        "detection_rate": 0.0,
+        "mean_ticks": null,
+        "mean_seconds": null,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            1200,
+            0
+          ]
+        ]
+      },
+      "cusum": {
+        "precision": 1.0,
+        "recall": 0.2833333333333333,
+        "f1": 0.44155844155844154,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 18,
+        "runs": 20,
+        "detection_rate": 0.9,
+        "mean_ticks": 37.77777777777778,
+        "mean_seconds": 75.55555555555556,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            860,
+            340
+          ]
+        ]
+      },
+      "consistency": {
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 0,
+        "runs": 20,
+        "detection_rate": 0.0,
+        "mean_ticks": null,
+        "mean_seconds": null,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            1200,
+            0
+          ]
+        ]
+      },
+      "classifier": {
+        "precision": 0.9746835443037974,
+        "recall": 0.5133333333333333,
+        "f1": 0.6724890829694323,
+        "false_alarms_per_1000": 2.6755852842809364,
+        "detected_runs": 20,
+        "runs": 20,
+        "detection_rate": 1.0,
+        "mean_ticks": 29.2,
+        "mean_seconds": 58.4,
+        "matrix": [
+          [
+            5964,
+            16
+          ],
+          [
+            584,
+            616
+          ]
+        ]
+      },
+      "combined": {
+        "precision": 1.0,
+        "recall": 0.4375,
+        "f1": 0.6086956521739131,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 20,
+        "runs": 20,
+        "detection_rate": 1.0,
+        "mean_ticks": 31.1,
+        "mean_seconds": 62.2,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            675,
+            525
+          ]
+        ]
+      }
+    },
+    "0.5": {
+      "rules": {
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 0,
+        "runs": 20,
+        "detection_rate": 0.0,
+        "mean_ticks": null,
+        "mean_seconds": null,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            1200,
+            0
+          ]
+        ]
+      },
+      "kalman": {
+        "precision": 1.0,
+        "recall": 0.0008333333333333334,
+        "f1": 0.0016652789342214821,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 1,
+        "runs": 20,
+        "detection_rate": 0.05,
+        "mean_ticks": 8,
+        "mean_seconds": 16,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            1199,
+            1
+          ]
+        ]
+      },
+      "cusum": {
+        "precision": 1.0,
+        "recall": 0.7825,
+        "f1": 0.8779803646563815,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 20,
+        "runs": 20,
+        "detection_rate": 1.0,
+        "mean_ticks": 13.05,
+        "mean_seconds": 26.1,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            261,
+            939
+          ]
+        ]
+      },
+      "consistency": {
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 0,
+        "runs": 20,
+        "detection_rate": 0.0,
+        "mean_ticks": null,
+        "mean_seconds": null,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            1200,
+            0
+          ]
+        ]
+      },
+      "classifier": {
+        "precision": 0.9840954274353877,
+        "recall": 0.825,
+        "f1": 0.8975521305530372,
+        "false_alarms_per_1000": 2.6755852842809364,
+        "detected_runs": 20,
+        "runs": 20,
+        "detection_rate": 1.0,
+        "mean_ticks": 10.5,
+        "mean_seconds": 21.0,
+        "matrix": [
+          [
+            5964,
+            16
+          ],
+          [
+            210,
+            990
+          ]
+        ]
+      },
+      "combined": {
+        "precision": 1.0,
+        "recall": 0.815,
+        "f1": 0.8980716253443526,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 20,
+        "runs": 20,
+        "detection_rate": 1.0,
+        "mean_ticks": 11.1,
+        "mean_seconds": 22.2,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            222,
+            978
+          ]
+        ]
+      }
+    },
+    "1": {
+      "rules": {
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 0,
+        "runs": 20,
+        "detection_rate": 0.0,
+        "mean_ticks": null,
+        "mean_seconds": null,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            1200,
+            0
+          ]
+        ]
+      },
+      "kalman": {
+        "precision": 1.0,
+        "recall": 0.13583333333333333,
+        "f1": 0.2391782831988261,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 20,
+        "runs": 20,
+        "detection_rate": 1.0,
+        "mean_ticks": 11,
+        "mean_seconds": 22,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            1037,
+            163
+          ]
+        ]
+      },
+      "cusum": {
+        "precision": 1.0,
+        "recall": 0.8916666666666667,
+        "f1": 0.9427312775330396,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 20,
+        "runs": 20,
+        "detection_rate": 1.0,
+        "mean_ticks": 6.5,
+        "mean_seconds": 13.0,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            130,
+            1070
+          ]
+        ]
+      },
+      "consistency": {
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 0,
+        "runs": 20,
+        "detection_rate": 0.0,
+        "mean_ticks": null,
+        "mean_seconds": null,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            1200,
+            0
+          ]
+        ]
+      },
+      "classifier": {
+        "precision": 0.9853211009174312,
+        "recall": 0.895,
+        "f1": 0.9379912663755459,
+        "false_alarms_per_1000": 2.6755852842809364,
+        "detected_runs": 20,
+        "runs": 20,
+        "detection_rate": 1.0,
+        "mean_ticks": 6.3,
+        "mean_seconds": 12.6,
+        "matrix": [
+          [
+            5964,
+            16
+          ],
+          [
+            126,
+            1074
+          ]
+        ]
+      },
+      "combined": {
+        "precision": 1.0,
+        "recall": 0.8983333333333333,
+        "f1": 0.9464442493415277,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 20,
+        "runs": 20,
+        "detection_rate": 1.0,
+        "mean_ticks": 6,
+        "mean_seconds": 12,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            122,
+            1078
+          ]
+        ]
+      }
+    },
+    "2": {
+      "rules": {
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 0,
+        "runs": 20,
+        "detection_rate": 0.0,
+        "mean_ticks": null,
+        "mean_seconds": null,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            1200,
+            0
+          ]
+        ]
+      },
+      "kalman": {
+        "precision": 1.0,
+        "recall": 0.9516666666666667,
+        "f1": 0.9752348420153715,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 20,
+        "runs": 20,
+        "detection_rate": 1.0,
+        "mean_ticks": 2.45,
+        "mean_seconds": 4.9,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            58,
+            1142
+          ]
+        ]
+      },
+      "cusum": {
+        "precision": 1.0,
+        "recall": 0.9425,
+        "f1": 0.9703989703989704,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 20,
+        "runs": 20,
+        "detection_rate": 1.0,
+        "mean_ticks": 3.45,
+        "mean_seconds": 6.9,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            69,
+            1131
+          ]
+        ]
+      },
+      "consistency": {
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 0,
+        "runs": 20,
+        "detection_rate": 0.0,
+        "mean_ticks": null,
+        "mean_seconds": null,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            1200,
+            0
+          ]
+        ]
+      },
+      "classifier": {
+        "precision": 0.9858781994704324,
+        "recall": 0.9308333333333333,
+        "f1": 0.9575653664809258,
+        "false_alarms_per_1000": 2.6755852842809364,
+        "detected_runs": 20,
+        "runs": 20,
+        "detection_rate": 1.0,
+        "mean_ticks": 4.15,
+        "mean_seconds": 8.3,
+        "matrix": [
+          [
+            5964,
+            16
+          ],
+          [
+            83,
+            1117
+          ]
+        ]
+      },
+      "combined": {
+        "precision": 1.0,
+        "recall": 0.9591666666666666,
+        "f1": 0.9791578051892812,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 20,
+        "runs": 20,
+        "detection_rate": 1.0,
+        "mean_ticks": 2.4,
+        "mean_seconds": 4.8,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            49,
+            1151
+          ]
+        ]
+      }
+    },
+    "4": {
+      "rules": {
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 0,
+        "runs": 20,
+        "detection_rate": 0.0,
+        "mean_ticks": null,
+        "mean_seconds": null,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            1200,
+            0
+          ]
+        ]
+      },
+      "kalman": {
+        "precision": 1.0,
+        "recall": 0.9916666666666667,
+        "f1": 0.99581589958159,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 20,
+        "runs": 20,
+        "detection_rate": 1.0,
+        "mean_ticks": 0.5,
+        "mean_seconds": 1.0,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            10,
+            1190
+          ]
+        ]
+      },
+      "cusum": {
+        "precision": 1.0,
+        "recall": 0.9675,
+        "f1": 0.9834815756035579,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 20,
+        "runs": 20,
+        "detection_rate": 1.0,
+        "mean_ticks": 1.95,
+        "mean_seconds": 3.9,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            39,
+            1161
+          ]
+        ]
+      },
+      "consistency": {
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 0,
+        "runs": 20,
+        "detection_rate": 0.0,
+        "mean_ticks": null,
+        "mean_seconds": null,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            1200,
+            0
+          ]
+        ]
+      },
+      "classifier": {
+        "precision": 0.986159169550173,
+        "recall": 0.95,
+        "f1": 0.967741935483871,
+        "false_alarms_per_1000": 2.6755852842809364,
+        "detected_runs": 20,
+        "runs": 20,
+        "detection_rate": 1.0,
+        "mean_ticks": 3,
+        "mean_seconds": 6,
+        "matrix": [
+          [
+            5964,
+            16
+          ],
+          [
+            60,
+            1140
+          ]
+        ]
+      },
+      "combined": {
+        "precision": 1.0,
+        "recall": 0.9916666666666667,
+        "f1": 0.99581589958159,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 20,
+        "runs": 20,
+        "detection_rate": 1.0,
+        "mean_ticks": 0.5,
+        "mean_seconds": 1.0,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            10,
+            1190
+          ]
+        ]
+      }
+    },
+    "8": {
+      "rules": {
+        "precision": 1.0,
+        "recall": 0.95,
+        "f1": 0.9743589743589743,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 20,
+        "runs": 20,
+        "detection_rate": 1.0,
+        "mean_ticks": 3,
+        "mean_seconds": 6,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            60,
+            1140
+          ]
+        ]
+      },
+      "kalman": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 20,
+        "runs": 20,
+        "detection_rate": 1.0,
+        "mean_ticks": 0,
+        "mean_seconds": 0,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            0,
+            1200
+          ]
+        ]
+      },
+      "cusum": {
+        "precision": 1.0,
+        "recall": 0.9833333333333333,
+        "f1": 0.9915966386554622,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 20,
+        "runs": 20,
+        "detection_rate": 1.0,
+        "mean_ticks": 1,
+        "mean_seconds": 2,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            20,
+            1180
+          ]
+        ]
+      },
+      "consistency": {
+        "precision": 1.0,
+        "recall": 0.009166666666666667,
+        "f1": 0.018166804293971925,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 8,
+        "runs": 20,
+        "detection_rate": 0.4,
+        "mean_ticks": 36.75,
+        "mean_seconds": 73.5,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            1189,
+            11
+          ]
+        ]
+      },
+      "classifier": {
+        "precision": 0.9862778730703259,
+        "recall": 0.9583333333333334,
+        "f1": 0.9721048182586645,
+        "false_alarms_per_1000": 2.6755852842809364,
+        "detected_runs": 20,
+        "runs": 20,
+        "detection_rate": 1.0,
+        "mean_ticks": 2.5,
+        "mean_seconds": 5.0,
+        "matrix": [
+          [
+            5964,
+            16
+          ],
+          [
+            50,
+            1150
+          ]
+        ]
+      },
+      "combined": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_alarms_per_1000": 0.0,
+        "detected_runs": 20,
+        "runs": 20,
+        "detection_rate": 1.0,
+        "mean_ticks": 0,
+        "mean_seconds": 0,
+        "matrix": [
+          [
+            5980,
+            0
+          ],
+          [
+            0,
+            1200
+          ]
+        ]
+      }
+    }
+  },
+  "ablation": {
+    "rules": {
+      "precision": 1.0,
+      "recall": 0.5858333333333333,
+      "f1": 0.7388334209143458,
+      "false_alarms_per_1000": 0.0,
+      "detected_runs": 60,
+      "runs": 100,
+      "detection_rate": 0.6,
+      "mean_ticks": 1.4166666666666667,
+      "mean_seconds": 2.8333333333333335,
+      "matrix": [
+        [
+          5980,
+          0
+        ],
+        [
+          2485,
+          3515
+        ]
+      ]
+    },
+    "kalman": {
+      "precision": 1.0,
+      "recall": 0.5968333333333333,
+      "f1": 0.7475211355808371,
+      "false_alarms_per_1000": 0.0,
+      "detected_runs": 61,
+      "runs": 100,
+      "detection_rate": 0.61,
+      "mean_ticks": 0.45901639344262296,
+      "mean_seconds": 0.9180327868852459,
+      "matrix": [
+        [
+          5980,
+          0
+        ],
+        [
+          2419,
+          3581
+        ]
+      ]
+    },
+    "cusum": {
+      "precision": 1.0,
+      "recall": 0.7491666666666666,
+      "f1": 0.8565983801810386,
+      "false_alarms_per_1000": 0.0,
+      "detected_runs": 80,
+      "runs": 100,
+      "detection_rate": 0.8,
+      "mean_ticks": 3.8125,
+      "mean_seconds": 7.625,
+      "matrix": [
+        [
+          5980,
+          0
+        ],
+        [
+          1505,
+          4495
+        ]
+      ]
+    },
+    "consistency": {
+      "precision": 1.0,
+      "recall": 0.6793333333333333,
+      "f1": 0.8090512107979357,
+      "false_alarms_per_1000": 0.0,
+      "detected_runs": 80,
+      "runs": 100,
+      "detection_rate": 0.8,
+      "mean_ticks": 6.55,
+      "mean_seconds": 13.1,
+      "matrix": [
+        [
+          5980,
+          0
+        ],
+        [
+          1924,
+          4076
+        ]
+      ]
+    },
+    "classifier": {
+      "precision": 0.9971535314001068,
+      "recall": 0.9341666666666667,
+      "f1": 0.9646329919972464,
+      "false_alarms_per_1000": 2.6755852842809364,
+      "detected_runs": 100,
+      "runs": 100,
+      "detection_rate": 1.0,
+      "mean_ticks": 3.91,
+      "mean_seconds": 7.82,
+      "matrix": [
+        [
+          5964,
+          16
+        ],
+        [
+          395,
+          5605
+        ]
+      ]
+    },
+    "combined": {
+      "precision": 1.0,
+      "recall": 0.9596666666666667,
+      "f1": 0.9794182684129954,
+      "false_alarms_per_1000": 0.0,
+      "detected_runs": 100,
+      "runs": 100,
+      "detection_rate": 1.0,
+      "mean_ticks": 2.42,
+      "mean_seconds": 4.84,
+      "matrix": [
+        [
+          5980,
+          0
+        ],
+        [
+          242,
+          5758
+        ]
+      ]
+    }
+  }
+}

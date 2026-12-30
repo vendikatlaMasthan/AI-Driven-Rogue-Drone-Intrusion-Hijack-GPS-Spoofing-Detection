@@ -37,7 +37,9 @@ def create_app(
     resolved_db = Path(db_path) if db_path is not None else DEFAULT_DB_PATH
     resolved_reg = Path(registry_path) if registry_path is not None else REGISTRY_PATH
     resolved_model = Path(model_path) if model_path is not None else MODEL_PATH
-    resolved_dt = float(sim_dt_seconds) if sim_dt_seconds is not None else SIM_TICK_SECONDS
+    resolved_dt = (
+        float(sim_dt_seconds) if sim_dt_seconds is not None else SIM_TICK_SECONDS
+    )
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
@@ -123,6 +125,10 @@ def create_app(
             "model_loaded": model_loaded,
             "simulator_running": sim_st["is_running"],
         }
+
+    @app.get("/api/gps/{drone_id}/residuals")
+    def gps_history(drone_id: str, request: Request):
+        return request.app.state.processor.gps_history(drone_id)
 
     app.include_router(telemetry.router)
     app.include_router(drones.router)

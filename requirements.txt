@@ -9,3 +9,4 @@ joblib==1.4.2
 websockets==14.1
 pytest==8.3.4
 httpx==0.28.1
+matplotlib==3.10.8
