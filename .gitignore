@@ -1,6 +1,12 @@
-node_modules
-dist
+node_modules/
+dist/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
 .DS_Store
-*.local
 .env
-.env.*
+*.db
+*.sqlite
+*.sqlite3
+datasets/raw/

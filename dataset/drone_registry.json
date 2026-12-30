@@ -1,0 +1,171 @@
+{
+  "metadata": {
+    "description": "DroneSOC demo-only registry of authorized UAVs and simulated ground controllers. DO NOT use these secrets in any real system.",
+    "region": "Bengaluru, India",
+    "center": {
+      "lat": 12.9716,
+      "lon": 77.5946
+    },
+    "note": "DRN-666 is intentionally excluded to simulate an unregistered rogue aircraft."
+  },
+  "ground_stations": {
+    "CTRL-BLR-01": {
+      "name": "MG Road Command Post",
+      "lat": 12.9756,
+      "lon": 77.6066
+    },
+    "CTRL-BLR-02": {
+      "name": "Koramangala Relay Station",
+      "lat": 12.9352,
+      "lon": 77.6245
+    },
+    "CTRL-BLR-03": {
+      "name": "Indiranagar East Tower",
+      "lat": 12.9784,
+      "lon": 77.6408
+    },
+    "CTRL-BLR-04": {
+      "name": "Malleshwaram North Hub",
+      "lat": 13.0031,
+      "lon": 77.5643
+    },
+    "CTRL-BLR-05": {
+      "name": "Jayanagar Sector Base",
+      "lat": 12.9279,
+      "lon": 77.5831
+    },
+    "CTRL-BLR-06": {
+      "name": "Hebbal Approach Radar",
+      "lat": 13.0210,
+      "lon": 77.6060
+    }
+  },
+  "drones": [
+    {
+      "drone_id": "DRN-001",
+      "name": "Garuda-Alpha",
+      "zone": "MG Road Corridor",
+      "home_station": "CTRL-BLR-01",
+      "authorized_controllers": ["CTRL-BLR-01", "CTRL-BLR-02"],
+      "controller_secrets": {
+        "CTRL-BLR-01": "demo-only-key-drn001-ctrl01-7f3a9c",
+        "CTRL-BLR-02": "demo-only-key-drn001-ctrl02-4b8e2d"
+      },
+      "max_speed_mps": 20.0,
+      "cruise_speed_mps": 11.5,
+      "cruise_altitude_m": 110.0,
+      "max_turn_rate_dps": 32.0,
+      "waypoints": [
+        [12.9762, 77.5993],
+        [12.9815, 77.6075],
+        [12.9752, 77.6140],
+        [12.9690, 77.6050]
+      ]
+    },
+    {
+      "drone_id": "DRN-002",
+      "name": "Kaveri-Scout",
+      "zone": "Koramangala Sector",
+      "home_station": "CTRL-BLR-02",
+      "authorized_controllers": ["CTRL-BLR-02", "CTRL-BLR-05"],
+      "controller_secrets": {
+        "CTRL-BLR-02": "demo-only-key-drn002-ctrl02-9a1c5e",
+        "CTRL-BLR-05": "demo-only-key-drn002-ctrl05-3d7f1b"
+      },
+      "max_speed_mps": 20.0,
+      "cruise_speed_mps": 10.2,
+      "cruise_altitude_m": 92.0,
+      "max_turn_rate_dps": 35.0,
+      "waypoints": [
+        [12.9352, 77.6245],
+        [12.9420, 77.6305],
+        [12.9380, 77.6175],
+        [12.9295, 77.6215]
+      ]
+    },
+    {
+      "drone_id": "DRN-003",
+      "name": "Nandi-Relay",
+      "zone": "Indiranagar East",
+      "home_station": "CTRL-BLR-03",
+      "authorized_controllers": ["CTRL-BLR-03", "CTRL-BLR-01"],
+      "controller_secrets": {
+        "CTRL-BLR-03": "demo-only-key-drn003-ctrl03-6e4b8a",
+        "CTRL-BLR-01": "demo-only-key-drn003-ctrl01-2f9d4c"
+      },
+      "max_speed_mps": 20.0,
+      "cruise_speed_mps": 13.0,
+      "cruise_altitude_m": 128.0,
+      "max_turn_rate_dps": 30.0,
+      "waypoints": [
+        [12.9784, 77.6408],
+        [12.9845, 77.6490],
+        [12.9720, 77.6515],
+        [12.9705, 77.6365]
+      ]
+    },
+    {
+      "drone_id": "DRN-004",
+      "name": "Vayu-Sentinel",
+      "zone": "Malleshwaram North",
+      "home_station": "CTRL-BLR-04",
+      "authorized_controllers": ["CTRL-BLR-04", "CTRL-BLR-06"],
+      "controller_secrets": {
+        "CTRL-BLR-04": "demo-only-key-drn004-ctrl04-5c2e7f",
+        "CTRL-BLR-06": "demo-only-key-drn004-ctrl06-8a6b3d"
+      },
+      "max_speed_mps": 20.0,
+      "cruise_speed_mps": 12.0,
+      "cruise_altitude_m": 135.0,
+      "max_turn_rate_dps": 30.0,
+      "waypoints": [
+        [13.0068, 77.5692],
+        [13.0125, 77.5765],
+        [13.0040, 77.5815],
+        [12.9980, 77.5710]
+      ]
+    },
+    {
+      "drone_id": "DRN-005",
+      "name": "Vidya-Mapper",
+      "zone": "Jayanagar Grid",
+      "home_station": "CTRL-BLR-05",
+      "authorized_controllers": ["CTRL-BLR-05", "CTRL-BLR-02"],
+      "controller_secrets": {
+        "CTRL-BLR-05": "demo-only-key-drn005-ctrl05-1d8a4e",
+        "CTRL-BLR-02": "demo-only-key-drn005-ctrl02-7c5f9b"
+      },
+      "max_speed_mps": 20.0,
+      "cruise_speed_mps": 9.2,
+      "cruise_altitude_m": 98.0,
+      "max_turn_rate_dps": 36.0,
+      "waypoints": [
+        [12.9279, 77.5831],
+        [12.9345, 77.5900],
+        [12.9245, 77.5945],
+        [12.9205, 77.5810]
+      ]
+    },
+    {
+      "drone_id": "DRN-006",
+      "name": "Agni-Survey",
+      "zone": "Hebbal South",
+      "home_station": "CTRL-BLR-06",
+      "authorized_controllers": ["CTRL-BLR-06", "CTRL-BLR-04"],
+      "controller_secrets": {
+        "CTRL-BLR-06": "demo-only-key-drn006-ctrl06-4f1e6c",
+        "CTRL-BLR-04": "demo-only-key-drn006-ctrl04-9b3d2a"
+      },
+      "max_speed_mps": 20.0,
+      "cruise_speed_mps": 12.6,
+      "cruise_altitude_m": 115.0,
+      "max_turn_rate_dps": 30.0,
+      "waypoints": [
+        [13.0206, 77.6105],
+        [13.0265, 77.6195],
+        [13.0155, 77.6215],
+        [13.0145, 77.6050]
+      ]
+    }
+  ]
+}
