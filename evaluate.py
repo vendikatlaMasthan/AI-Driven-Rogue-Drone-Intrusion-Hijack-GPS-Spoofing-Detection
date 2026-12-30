@@ -101,7 +101,7 @@ def _evaluate_scenario(
                 else:
                     normal_packets += 1
                     if findings:
-                        fp += len(findings)
+                        fp += 1  # Count affected packets once, even with multiple findings.
                     else:
                         tn += 1
 

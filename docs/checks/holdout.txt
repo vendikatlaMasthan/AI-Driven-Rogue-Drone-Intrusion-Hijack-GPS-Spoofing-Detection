@@ -1,0 +1,1 @@
+{'precision': 1.0, 'recall': 0.957, 'f1': 0.9780275932549821, 'false_alarms_per_1000': 0.0, 'detected_runs': 100, 'runs': 100, 'detection_rate': 1.0, 'mean_ticks': 2.57, 'mean_seconds': 5.14, 'matrix': [[5980, 0], [258, 5742]]}

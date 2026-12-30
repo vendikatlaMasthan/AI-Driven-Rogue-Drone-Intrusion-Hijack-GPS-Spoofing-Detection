@@ -1,0 +1,7 @@
+vite v5.4.11 building for production...
+✓ 2255 modules transformed.
+dist/index.html                   0.78 kB │ gzip:   0.48 kB
+dist/assets/index-B7qSKODO.css   57.96 kB │ gzip:  14.76 kB
+dist/assets/index-Cv1fwXzm.js   912.71 kB │ gzip: 254.70 kB
+(!) Some chunks are larger than 500 kB after minification. Consider:
+✓ built in 6.40s

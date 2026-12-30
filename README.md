@@ -8,7 +8,7 @@ Defensive, local-only drone security operations centre (SOC) combining a kinemat
 
 ## Architecture
 
-- **`drone_simulator/`**: 6 registered Bengaluru patrol drones (`DRN-001`..`DRN-006`) + unregistered rogue `DRN-666` (`dataset/drone_registry.json`), waypoint kinematics, turn-rate limits, HMAC-SHA256 signed commands, and 8 scenarios (`normal`, `unknown_drone`, `gps_spoof_jump`, `gps_spoof_drift`, `unauthorized_control`, `control_replay`, `abnormal_speed`, `comm_loss`).
+- **`drone_simulator/`**: 6 registered Bengaluru patrol drones (`DRN-001`..`DRN-006`) + unregistered rogue `DRN-666` (`dataset/drone_registry.json`), waypoint kinematics, turn-rate limits, HMAC-SHA256 signed commands, and 11 scenarios (`normal`, `unknown_drone`, `gps_spoof_jump`, `gps_spoof_drift`, `gps_spoof_stealth`, `gps_spoof_freeze`, `gps_spoof_altitude`, `unauthorized_control`, `control_replay`, `abnormal_speed`, `comm_loss`).
 - **`ai_engine/`**: Ordered rule pipeline (`registry_check.py` → `control_auth.py` → `gps_check.py` → `link_check.py`) + supplemental Isolation Forest (`train_model.py`, `predict.py`) trained exclusively on normal flights.
 - **`backend/app/`**: FastAPI REST + WebSocket (`/ws`) server with SQLite persistence (`backend/dronesoc.db`), 30-second alert deduplication, and background simulator control.
 - **`src/`**: React + Vite + Tailwind + Leaflet + Recharts dashboard with automatic **Live backend** (green) / **Demo mode** (orange) fallback.
@@ -152,3 +152,13 @@ The [training CSV](dataset/gps_training.csv) contains 10,680 labelled synthetic 
 * Five scenarios give 100 attack runs. Seven sweep rates give 140 runs, reusing seeds and the default 0.5 m/s traces. The sweep is excluded from pooled results. The combined detector missed every 0.1 m/s run over 120 seconds. Zero observed false alarms cannot guarantee zero under different conditions.
 * Development exposed classifier false positives on seeds 31–50 and motivated the corroboration rule. Treat those results as regression benchmarks. A separate check using seeds 51–70 gave 100/100 detected runs and 95.7% packet recall without observed false positives on 5,980 reference intervals.
 * [Confusion matrix](reports/gps_confusion.png) shows the combined detector. [Precision–recall curve](reports/gps_pr.png) shows the continuous classifier score. Sensor faults or timing errors can also create inconsistent readings. Alerts indicate possible spoofing and require investigation.
+
+## Capstone release
+
+The [technical report](docs/DroneSOC-Capstone.pdf) covers the abstract, problem statement, literature review, research gap, architecture, UML, data flow, dataset, mathematical methods, results and limitations. See [test logs](docs/checks/) for the verification record. For installation use a clean virtual environment and install requirements.txt even if you have run a previous release.
+
+* main holds the earlier baseline. feature/gps-integrity contains the multi-sensor upgrade. release/capstone is the submission snapshot with the report and corrected packet-level evaluation.
+* Run python verify_holdout.py to repeat the extra synthetic check on seeds 51–70.
+* Run python evaluate.py for the eight-condition system benchmark. Each normal packet with one or more findings counts as one false positive. This test includes recovery intervals, whereas the GPS benchmark uses separate clean flights. The two benchmarks have different denominators.
+* The browser check used the built frontend and an isolated local database. External map tiles were unavailable. The grid, seven markers and interactive incident workflow were visible.
+* The app is for local simulation. Keep demo credentials, simulated zones and model scores separate from real flight operations. Use only trusted model files.

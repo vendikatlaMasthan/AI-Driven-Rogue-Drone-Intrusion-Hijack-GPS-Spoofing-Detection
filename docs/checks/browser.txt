@@ -1,0 +1,107 @@
+ DRONESOC
+
+AIRSPACE DEFENSE
+
+THREAT POSTURE
+
+NOMINAL
+
+LVL-1
+
+COMMAND MODULES
+
+Command  ['Airspace Command Home', 'Airspace Defense Overview']
+monitoring DRONESOC
+
+AIRSPACE DEFENSE
+
+THREAT POSTURE
+
+NOMINAL
+
+LVL-1
+
+COMMAND MODULES
+
+Command  ['Live Drone Monitoring', 'Bengaluru Live Geofence & Track Map']
+map tiles 0 markers 7
+threats DRONESOC
+
+AIRSPACE DEFENSE
+
+THREAT POSTURE
+
+NOMINAL
+
+LVL-1
+
+COMMAND MODULES
+
+Command  ['Threat Detection Matrix', 'Six-Vector Anomaly & Intrusion Detection Matrix']
+simulation DRONESOC
+
+AIRSPACE DEFENSE
+
+THREAT POSTURE
+
+NOMINAL
+
+LVL-1
+
+COMMAND MODULES
+
+Command  ['Attack Simulation Deck', 'Dedicated Attack Simulation Control Panel']
+alerts DRONESOC
+
+AIRSPACE DEFENSE
+
+THREAT POSTURE
+
+ELEVATED
+
+LVL-3
+
+COMMAND MODULES
+
+Command ['Alerts & Incident Triage']
+drones/DRN-005 DRONESOC
+
+AIRSPACE DEFENSE
+
+THREAT POSTURE
+
+NOMINAL
+
+LVL-1
+
+COMMAND MODULES
+
+Command  ['Aircraft Security Dossier', 'DRN-005']
+reports DRONESOC
+
+AIRSPACE DEFENSE
+
+THREAT POSTURE
+
+NOMINAL
+
+LVL-1
+
+COMMAND MODULES
+
+Command  ['Analytics & Sample Reports', 'Airspace Incident Summary & CSV Export']
+Downloaded dronesoc-sample-report-2026-12-30.csv 2028
+drones/DRN-999 DRONESOC
+
+AIRSPACE DEFENSE
+
+THREAT POSTURE
+
+NOMINAL
+
+LVL-1
+
+COMMAND MODULES
+
+Command  ['Aircraft Security Dossier', 'Drone not found']
+Page exceptions: []

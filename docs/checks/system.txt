@@ -1,0 +1,16 @@
+DroneSOC Headless Evaluation (seeds=[31, 32, 33, 34, 35, 36, 37, 38, 39, 40], 10 runs/scenario, 60 ticks/run, dt=2.0s)
+
+Scenario               Tier          Prec  Recall      F1       FPR   Lat(s)     Det
+------------------------------------------------------------------------------------
+gps_spoof_jump         CORE        0.3750  1.0000  0.5455  0.072464     0.00   10/10
+gps_spoof_drift        CORE        0.7500  1.0000  0.8571  0.030303     0.00   10/10
+unknown_drone          CORE        1.0000  1.0000  1.0000  0.000000     0.00   10/10
+unauthorized_control   CORE        1.0000  1.0000  1.0000  0.000000     0.00   10/10
+control_replay         SECONDARY   1.0000  1.0000  1.0000  0.000000     0.00   10/10
+abnormal_speed         SECONDARY   0.9091  1.0000  0.9524  0.003448     0.00   10/10
+comm_loss              SECONDARY   0.8571  1.0000  0.9231  0.002874     0.00   10/10
+normal                 BASELINE    1.0000  0.0000  0.0000  0.000000        —     N/A
+------------------------------------------------------------------------------------
+OVERALL                ALL         0.7707  1.0000  0.8705  0.013338     0.00
+
+Saved JSON report to: reports/evaluation.json

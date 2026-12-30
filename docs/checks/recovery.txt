@@ -1,0 +1,2 @@
+gps_spoof_jump Counter({'after': 250})
+gps_spoof_drift Counter({'after': 100})
