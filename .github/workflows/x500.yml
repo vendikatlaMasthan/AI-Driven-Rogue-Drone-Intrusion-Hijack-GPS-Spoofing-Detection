@@ -21,7 +21,16 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: python -m pip install -r requirements.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci && npm run build
+        env:
+          VITE_API_URL: http://127.0.0.1:8107
+      - run: python -m pip install playwright
       - run: python -m px4_lab.flight
+        env:
+          DRONESOC_BROWSER_TEST: "1"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -29,3 +38,4 @@ jobs:
           path: |
             flights/**/*.csv
             flights/gazebo.log
+            flights/*.png

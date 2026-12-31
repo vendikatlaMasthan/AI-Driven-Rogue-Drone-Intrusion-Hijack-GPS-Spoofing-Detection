@@ -11,6 +11,8 @@ from pathlib import Path
 
 import httpx
 
+from .ground_station import GroundStation
+
 IMAGE = "px4io/px4-sitl-gazebo:v1.18.0"
 BIN = "/opt/px4-gazebo/bin/px4-"
 
@@ -46,6 +48,8 @@ def run():
         ],
         env=dict(os.environ, DRONESOC_ULOG=""),
     )
+    station = GroundStation()
+    dashboard = None
     cid = None
     api = httpx.Client(base_url="http://127.0.0.1:8107/api", trust_env=False)
 
@@ -88,11 +92,15 @@ def run():
             ],
             text=True,
         ).strip()
+        station.start()
+        wait_for(station.connected, "PX4 status link", 45)
         wait_for(
             lambda: len(rows()) >= 6 and rows()[-1]["landed"] == "1",
             "ground telemetry",
             120,
         )
+        if not station.connected():
+            raise RuntimeError("No current PX4 status")
         command("takeoff")
         wait_for(
             lambda: any(
@@ -100,6 +108,11 @@ def run():
             ),
             "airborne above 1 m",
         )
+        if os.getenv("DRONESOC_BROWSER_TEST") == "1":
+            from .browser_check import Dashboard
+
+            dashboard = Dashboard()
+            dashboard.airborne()
         for case, expected in [
             ("unknown_drone", "Rogue/Unknown Drone"),
             ("unauthorized_control", "Unauthorized Controller"),
@@ -108,11 +121,18 @@ def run():
             api.post("/simulator/scenario/" + case).raise_for_status()
             wait_for(
                 lambda case=case, expected=expected: any(
-                    r["scenario"] == case and expected in r["findings"] for r in rows()
+                    r["landed"] == "2"
+                    and r["scenario"] == case
+                    and expected in r["findings"]
+                    for r in rows()
                 ),
                 expected,
                 20,
             )
+            if dashboard:
+                dashboard.alert(expected)
+        if dashboard:
+            dashboard.verify()
         command("land")
         wait_for(
             lambda: (
@@ -136,6 +156,8 @@ def run():
     finally:
         api.close()
         if cid:
+            if station.thread.ident is not None:
+                station.close()
             with Path("flights/gazebo.log").open("w") as out:
                 subprocess.run(
                     ["docker", "logs", cid],
@@ -146,6 +168,10 @@ def run():
             subprocess.run(["docker", "rm", "-f", cid], check=False)
         server.terminate()
         server.wait(timeout=15)
+        if dashboard:
+            dashboard.close()
+        if Path("flights/gazebo.log").exists():
+            print(Path("flights/gazebo.log").read_text(errors="replace")[-2200:])
 
 
 if __name__ == "__main__":
