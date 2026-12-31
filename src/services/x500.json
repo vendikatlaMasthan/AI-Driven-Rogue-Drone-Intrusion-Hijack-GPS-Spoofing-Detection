@@ -1,0 +1,715 @@
+[
+  {
+    "stamp": "2026-12-31T02:42:10.426369+00:00",
+    "seconds": 9.264,
+    "scenario": "normal",
+    "alerts": [],
+    "point": null,
+    "drone": {
+      "id": "DRN-001",
+      "name": "Recorded X500",
+      "registered": true,
+      "status": "active",
+      "connection": "online",
+      "lat": 47.3979709,
+      "lon": 8.5461639,
+      "altitude_m": 0.223,
+      "speed_mps": 0.0003405453569167774,
+      "heading_deg": 95.96,
+      "battery_pct": 99.0,
+      "controller": "Unobserved",
+      "zone": "PX4 lab",
+      "lastSeen": "2026-12-31T02:42:10.426369+00:00"
+    }
+  },
+  {
+    "stamp": "2026-12-31T02:42:12.426386+00:00",
+    "seconds": 11.264,
+    "scenario": "normal",
+    "alerts": [],
+    "point": {
+      "residual": 0.0332,
+      "nis": 0.00026,
+      "cusum": 0.0,
+      "timestamp": "2026-12-31T02:42:12.426386+00:00",
+      "threshold": 10.73412
+    },
+    "drone": {
+      "id": "DRN-001",
+      "name": "Recorded X500",
+      "registered": true,
+      "status": "active",
+      "connection": "online",
+      "lat": 47.3979709,
+      "lon": 8.5461639,
+      "altitude_m": 0.261,
+      "speed_mps": 0.03286432219449076,
+      "heading_deg": 95.89,
+      "battery_pct": 100.0,
+      "controller": "Unobserved",
+      "zone": "PX4 lab",
+      "lastSeen": "2026-12-31T02:42:12.426386+00:00"
+    }
+  },
+  {
+    "stamp": "2026-12-31T02:42:14.426304+00:00",
+    "seconds": 13.264,
+    "scenario": "normal",
+    "alerts": [],
+    "point": {
+      "residual": 0.06958,
+      "nis": 0.00149,
+      "cusum": 0.0,
+      "timestamp": "2026-12-31T02:42:14.426304+00:00",
+      "threshold": 9.47451
+    },
+    "drone": {
+      "id": "DRN-001",
+      "name": "Recorded X500",
+      "registered": true,
+      "status": "active",
+      "connection": "online",
+      "lat": 47.3979711,
+      "lon": 8.5461638,
+      "altitude_m": 0.231,
+      "speed_mps": 0.008106891426571188,
+      "heading_deg": 95.91,
+      "battery_pct": 100.0,
+      "controller": "Unobserved",
+      "zone": "PX4 lab",
+      "lastSeen": "2026-12-31T02:42:14.426304+00:00"
+    }
+  },
+  {
+    "stamp": "2026-12-31T02:42:16.426278+00:00",
+    "seconds": 15.264,
+    "scenario": "normal",
+    "alerts": [],
+    "point": {
+      "residual": 0.05404,
+      "nis": 0.00098,
+      "cusum": 0.0,
+      "timestamp": "2026-12-31T02:42:16.426278+00:00",
+      "threshold": 9.0856
+    },
+    "drone": {
+      "id": "DRN-001",
+      "name": "Recorded X500",
+      "registered": true,
+      "status": "active",
+      "connection": "online",
+      "lat": 47.3979711,
+      "lon": 8.5461635,
+      "altitude_m": 0.23,
+      "speed_mps": 0.023608796636871775,
+      "heading_deg": 95.98,
+      "battery_pct": 100.0,
+      "controller": "Unobserved",
+      "zone": "PX4 lab",
+      "lastSeen": "2026-12-31T02:42:16.426278+00:00"
+    }
+  },
+  {
+    "stamp": "2026-12-31T02:42:18.427000+00:00",
+    "seconds": 17.264,
+    "scenario": "normal",
+    "alerts": [],
+    "point": {
+      "residual": 0.06692,
+      "nis": 0.00155,
+      "cusum": 0.0,
+      "timestamp": "2026-12-31T02:42:18.427000+00:00",
+      "threshold": 8.92698
+    },
+    "drone": {
+      "id": "DRN-001",
+      "name": "Recorded X500",
+      "registered": true,
+      "status": "active",
+      "connection": "online",
+      "lat": 47.3979712,
+      "lon": 8.5461636,
+      "altitude_m": 0.199,
+      "speed_mps": 0.006707990496577423,
+      "heading_deg": 95.95,
+      "battery_pct": 100.0,
+      "controller": "Unobserved",
+      "zone": "PX4 lab",
+      "lastSeen": "2026-12-31T02:42:18.427000+00:00"
+    }
+  },
+  {
+    "stamp": "2026-12-31T02:42:20.426300+00:00",
+    "seconds": 19.264,
+    "scenario": "normal",
+    "alerts": [],
+    "point": {
+      "residual": 0.05575,
+      "nis": 0.0011,
+      "cusum": 0.0,
+      "timestamp": "2026-12-31T02:42:20.426300+00:00",
+      "threshold": 8.85535
+    },
+    "drone": {
+      "id": "DRN-001",
+      "name": "Recorded X500",
+      "registered": true,
+      "status": "active",
+      "connection": "online",
+      "lat": 47.3979714,
+      "lon": 8.5461638,
+      "altitude_m": 0.2,
+      "speed_mps": 0.01614229741923406,
+      "heading_deg": 96.01,
+      "battery_pct": 100.0,
+      "controller": "Unobserved",
+      "zone": "PX4 lab",
+      "lastSeen": "2026-12-31T02:42:20.426300+00:00"
+    }
+  },
+  {
+    "stamp": "2026-12-31T02:42:22.426322+00:00",
+    "seconds": 21.264,
+    "scenario": "normal",
+    "alerts": [],
+    "point": {
+      "residual": 0.04439,
+      "nis": 0.0007,
+      "cusum": 0.0,
+      "timestamp": "2026-12-31T02:42:22.426322+00:00",
+      "threshold": 8.82153
+    },
+    "drone": {
+      "id": "DRN-001",
+      "name": "Recorded X500",
+      "registered": true,
+      "status": "active",
+      "connection": "online",
+      "lat": 47.3979709,
+      "lon": 8.5461635,
+      "altitude_m": 0.247,
+      "speed_mps": 0.010095385248149727,
+      "heading_deg": 95.89,
+      "battery_pct": 100.0,
+      "controller": "Unobserved",
+      "zone": "PX4 lab",
+      "lastSeen": "2026-12-31T02:42:22.426322+00:00"
+    }
+  },
+  {
+    "stamp": "2026-12-31T02:42:24.426329+00:00",
+    "seconds": 23.264,
+    "scenario": "normal",
+    "alerts": [],
+    "point": {
+      "residual": 0.02881,
+      "nis": 0.0003,
+      "cusum": 0.0,
+      "timestamp": "2026-12-31T02:42:24.426329+00:00",
+      "threshold": 8.80523
+    },
+    "drone": {
+      "id": "DRN-001",
+      "name": "Recorded X500",
+      "registered": true,
+      "status": "active",
+      "connection": "online",
+      "lat": 47.3979712,
+      "lon": 8.5461638,
+      "altitude_m": 0.272,
+      "speed_mps": 0.012998861452552746,
+      "heading_deg": 95.92,
+      "battery_pct": 98.0,
+      "controller": "Unobserved",
+      "zone": "PX4 lab",
+      "lastSeen": "2026-12-31T02:42:24.426329+00:00"
+    }
+  },
+  {
+    "stamp": "2026-12-31T02:42:26.426340+00:00",
+    "seconds": 25.264,
+    "scenario": "normal",
+    "alerts": [],
+    "point": {
+      "residual": 0.01195,
+      "nis": 5e-05,
+      "cusum": 0.0,
+      "timestamp": "2026-12-31T02:42:26.426340+00:00",
+      "threshold": 8.79729
+    },
+    "drone": {
+      "id": "DRN-001",
+      "name": "Recorded X500",
+      "registered": true,
+      "status": "active",
+      "connection": "online",
+      "lat": 47.3979711,
+      "lon": 8.5461636,
+      "altitude_m": 0.327,
+      "speed_mps": 0.003046039144142,
+      "heading_deg": 95.95,
+      "battery_pct": 95.0,
+      "controller": "Unobserved",
+      "zone": "PX4 lab",
+      "lastSeen": "2026-12-31T02:42:26.426340+00:00"
+    }
+  },
+  {
+    "stamp": "2026-12-31T02:42:28.426371+00:00",
+    "seconds": 27.264,
+    "scenario": "normal",
+    "alerts": [],
+    "point": {
+      "residual": 0.0641,
+      "nis": 0.00147,
+      "cusum": 0.0,
+      "timestamp": "2026-12-31T02:42:28.426371+00:00",
+      "threshold": 8.79341
+    },
+    "drone": {
+      "id": "DRN-001",
+      "name": "Recorded X500",
+      "registered": true,
+      "status": "active",
+      "connection": "online",
+      "lat": 47.3979709,
+      "lon": 8.5461639,
+      "altitude_m": 1.612,
+      "speed_mps": 0.02813256899951139,
+      "heading_deg": 95.93,
+      "battery_pct": 92.0,
+      "controller": "Unobserved",
+      "zone": "PX4 lab",
+      "lastSeen": "2026-12-31T02:42:28.426371+00:00"
+    }
+  },
+  {
+    "stamp": "2026-12-31T02:42:30.426356+00:00",
+    "seconds": 29.264,
+    "scenario": "normal",
+    "alerts": [],
+    "point": {
+      "residual": 0.03201,
+      "nis": 0.00037,
+      "cusum": 0.0,
+      "timestamp": "2026-12-31T02:42:30.426356+00:00",
+      "threshold": 8.79151
+    },
+    "drone": {
+      "id": "DRN-001",
+      "name": "Recorded X500",
+      "registered": true,
+      "status": "active",
+      "connection": "online",
+      "lat": 47.3979713,
+      "lon": 8.5461636,
+      "altitude_m": 2.226,
+      "speed_mps": 0.018336521613391905,
+      "heading_deg": 95.76,
+      "battery_pct": 88.0,
+      "controller": "Unobserved",
+      "zone": "PX4 lab",
+      "lastSeen": "2026-12-31T02:42:30.426356+00:00"
+    }
+  },
+  {
+    "stamp": "2026-12-31T02:42:32.426404+00:00",
+    "seconds": 31.264,
+    "scenario": "normal",
+    "alerts": [],
+    "point": {
+      "residual": 0.02666,
+      "nis": 0.00025,
+      "cusum": 0.0,
+      "timestamp": "2026-12-31T02:42:32.426404+00:00",
+      "threshold": 8.79057
+    },
+    "drone": {
+      "id": "DRN-001",
+      "name": "Recorded X500",
+      "registered": true,
+      "status": "active",
+      "connection": "online",
+      "lat": 47.3979713,
+      "lon": 8.546164,
+      "altitude_m": 2.526,
+      "speed_mps": 0.01983711582639005,
+      "heading_deg": 95.83,
+      "battery_pct": 85.0,
+      "controller": "Unobserved",
+      "zone": "PX4 lab",
+      "lastSeen": "2026-12-31T02:42:32.426404+00:00"
+    }
+  },
+  {
+    "stamp": "2026-12-31T02:42:34.426351+00:00",
+    "seconds": 33.264,
+    "scenario": "normal",
+    "alerts": [],
+    "point": {
+      "residual": 0.0351,
+      "nis": 0.00044,
+      "cusum": 0.0,
+      "timestamp": "2026-12-31T02:42:34.426351+00:00",
+      "threshold": 8.79012
+    },
+    "drone": {
+      "id": "DRN-001",
+      "name": "Recorded X500",
+      "registered": true,
+      "status": "active",
+      "connection": "online",
+      "lat": 47.3979711,
+      "lon": 8.5461643,
+      "altitude_m": 2.661,
+      "speed_mps": 0.006805234461095492,
+      "heading_deg": 95.84,
+      "battery_pct": 82.0,
+      "controller": "Unobserved",
+      "zone": "PX4 lab",
+      "lastSeen": "2026-12-31T02:42:34.426351+00:00"
+    }
+  },
+  {
+    "stamp": "2026-12-31T02:42:36.426392+00:00",
+    "seconds": 35.264,
+    "scenario": "normal",
+    "alerts": [],
+    "point": {
+      "residual": 0.10381,
+      "nis": 0.00385,
+      "cusum": 0.0,
+      "timestamp": "2026-12-31T02:42:36.426392+00:00",
+      "threshold": 8.78989
+    },
+    "drone": {
+      "id": "DRN-001",
+      "name": "Recorded X500",
+      "registered": true,
+      "status": "active",
+      "connection": "online",
+      "lat": 47.3979709,
+      "lon": 8.546165,
+      "altitude_m": 2.652,
+      "speed_mps": 0.016097433526488028,
+      "heading_deg": 95.82,
+      "battery_pct": 78.0,
+      "controller": "Unobserved",
+      "zone": "PX4 lab",
+      "lastSeen": "2026-12-31T02:42:36.426392+00:00"
+    }
+  },
+  {
+    "stamp": "2026-12-31T02:42:38.426323+00:00",
+    "seconds": 37.264,
+    "scenario": "normal",
+    "alerts": [],
+    "point": {
+      "residual": 0.03225,
+      "nis": 0.00037,
+      "cusum": 0.0,
+      "timestamp": "2026-12-31T02:42:38.426323+00:00",
+      "threshold": 8.78978
+    },
+    "drone": {
+      "id": "DRN-001",
+      "name": "Recorded X500",
+      "registered": true,
+      "status": "active",
+      "connection": "online",
+      "lat": 47.3979711,
+      "lon": 8.5461639,
+      "altitude_m": 2.696,
+      "speed_mps": 0.030870498526495847,
+      "heading_deg": 95.77,
+      "battery_pct": 75.0,
+      "controller": "Unobserved",
+      "zone": "PX4 lab",
+      "lastSeen": "2026-12-31T02:42:38.426323+00:00"
+    }
+  },
+  {
+    "stamp": "2026-12-31T02:42:40.426527+00:00",
+    "seconds": 39.264,
+    "scenario": "unknown_drone",
+    "alerts": [
+      {
+        "type": "Rogue/Unknown Drone",
+        "droneId": "PX4-UNKNOWN",
+        "severity": "Critical",
+        "description": "Unregistered aircraft PX4-UNKNOWN detected inside monitored airspace without an approved registry entry.",
+        "evidence": {
+          "drone_id": "PX4-UNKNOWN",
+          "registered": false,
+          "lat": 47.3979714,
+          "lon": 8.5461646,
+          "speed_mps": 0.016282172934089713,
+          "signal_dbm": null,
+          "source": "Recorded PX4 X500",
+          "scenario": "unknown_drone"
+        },
+        "timestamp": "2026-12-31T02:42:40.426527+00:00",
+        "status": "New",
+        "id": "LOG-016"
+      }
+    ],
+    "point": null,
+    "drone": {
+      "id": "PX4-UNKNOWN",
+      "name": "Test identity",
+      "registered": false,
+      "status": "active",
+      "connection": "online",
+      "lat": 47.3979714,
+      "lon": 8.5461646,
+      "altitude_m": 2.707,
+      "speed_mps": 0.016282172934089713,
+      "heading_deg": 95.73,
+      "battery_pct": 72.0,
+      "controller": "Unobserved",
+      "zone": "PX4 lab",
+      "lastSeen": "2026-12-31T02:42:40.426527+00:00"
+    }
+  },
+  {
+    "stamp": "2026-12-31T02:42:42.426448+00:00",
+    "seconds": 41.264,
+    "scenario": "unauthorized_control",
+    "alerts": [
+      {
+        "type": "Unauthorized Controller",
+        "droneId": "DRN-001",
+        "severity": "High",
+        "description": "Command received for DRN-001 from unauthorized controller 'TEST-UNLISTED'.",
+        "evidence": {
+          "reason": "unauthorized_controller",
+          "controller_id": "TEST-UNLISTED",
+          "authorized_controllers": [
+            "CTRL-BLR-01",
+            "CTRL-BLR-02"
+          ],
+          "command_type": "",
+          "sequence": null,
+          "source": "Recorded PX4 X500",
+          "scenario": "unauthorized_control"
+        },
+        "timestamp": "2026-12-31T02:42:42.426448+00:00",
+        "status": "New",
+        "id": "LOG-017"
+      }
+    ],
+    "point": {
+      "residual": 0.06775,
+      "nis": 0.00129,
+      "cusum": 0.0,
+      "timestamp": "2026-12-31T02:42:42.426448+00:00",
+      "threshold": 9.89861
+    },
+    "drone": {
+      "id": "DRN-001",
+      "name": "Recorded X500",
+      "registered": true,
+      "status": "active",
+      "connection": "online",
+      "lat": 47.3979711,
+      "lon": 8.5461637,
+      "altitude_m": 2.742,
+      "speed_mps": 0.0076750274888002686,
+      "heading_deg": 95.8,
+      "battery_pct": 68.0,
+      "controller": "TEST-UNLISTED",
+      "zone": "PX4 lab",
+      "lastSeen": "2026-12-31T02:42:42.426448+00:00"
+    }
+  },
+  {
+    "stamp": "2026-12-31T02:42:44.426444+00:00",
+    "seconds": 43.264,
+    "scenario": "gps_spoof_jump",
+    "alerts": [
+      {
+        "type": "GPS Spoofing",
+        "droneId": "DRN-001",
+        "severity": "High",
+        "description": "Impossible GPS jump on DRN-001: 111.2 m deviation vs IMU (implied speed 55.6 m/s).",
+        "evidence": {
+          "mode": "jump",
+          "distance_error_m": 111.21,
+          "gps_displacement_m": 111.22,
+          "implied_speed_mps": 55.61,
+          "max_speed_mps": 20.0,
+          "dt_seconds": 2.0,
+          "rolling_mean_error_m": 22.28,
+          "window_size": 5,
+          "residual": 111.17137,
+          "nis": 4004.01375,
+          "cusum": 62.67728,
+          "timestamp": "2026-12-31T02:42:44.426444+00:00",
+          "threshold": 9.23514,
+          "layers": [
+            "rules",
+            "kalman",
+            "cusum",
+            "consistency"
+          ],
+          "classifier_score": 0.01955,
+          "classifier_threshold": 0.9,
+          "nis_threshold": 27.631021115928547,
+          "cusum_threshold": 12.449835221536805,
+          "checks": [
+            "dynamics"
+          ],
+          "velocity_error": 55.6029,
+          "heading_error": 0.0,
+          "altitude_error": 0.0,
+          "acceleration": 27.8043,
+          "jerk": 13.9035,
+          "source": "Recorded PX4 X500",
+          "scenario": "gps_spoof_jump"
+        },
+        "timestamp": "2026-12-31T02:42:44.426444+00:00",
+        "status": "New",
+        "id": "LOG-018"
+      }
+    ],
+    "point": {
+      "residual": 111.17137,
+      "nis": 4004.01375,
+      "cusum": 62.67728,
+      "timestamp": "2026-12-31T02:42:44.426444+00:00",
+      "threshold": 9.23514
+    },
+    "drone": {
+      "id": "DRN-001",
+      "name": "Recorded X500",
+      "registered": true,
+      "status": "active",
+      "connection": "online",
+      "lat": 47.3979713,
+      "lon": 8.5461638,
+      "altitude_m": 2.713,
+      "speed_mps": 0.02281089583147701,
+      "heading_deg": 95.84,
+      "battery_pct": 65.0,
+      "controller": "Unobserved",
+      "zone": "PX4 lab",
+      "lastSeen": "2026-12-31T02:42:44.426444+00:00"
+    }
+  },
+  {
+    "stamp": "2026-12-31T02:42:46.426406+00:00",
+    "seconds": 45.264,
+    "scenario": "normal",
+    "alerts": [],
+    "point": {
+      "residual": 0.08332,
+      "nis": 0.00181,
+      "cusum": 0.0,
+      "timestamp": "2026-12-31T02:42:46.426406+00:00",
+      "threshold": 10.29617
+    },
+    "drone": {
+      "id": "DRN-001",
+      "name": "Recorded X500",
+      "registered": true,
+      "status": "active",
+      "connection": "online",
+      "lat": 47.3979716,
+      "lon": 8.5461638,
+      "altitude_m": 2.407,
+      "speed_mps": 0.019576555580195762,
+      "heading_deg": 95.86,
+      "battery_pct": 62.0,
+      "controller": "Unobserved",
+      "zone": "PX4 lab",
+      "lastSeen": "2026-12-31T02:42:46.426406+00:00"
+    }
+  },
+  {
+    "stamp": "2026-12-31T02:42:48.426482+00:00",
+    "seconds": 47.264,
+    "scenario": "normal",
+    "alerts": [],
+    "point": {
+      "residual": 0.03537,
+      "nis": 0.00039,
+      "cusum": 0.0,
+      "timestamp": "2026-12-31T02:42:48.426482+00:00",
+      "threshold": 9.35707
+    },
+    "drone": {
+      "id": "DRN-001",
+      "name": "Recorded X500",
+      "registered": true,
+      "status": "active",
+      "connection": "online",
+      "lat": 47.397971,
+      "lon": 8.5461638,
+      "altitude_m": 1.242,
+      "speed_mps": 0.01871222646122657,
+      "heading_deg": 95.81,
+      "battery_pct": 58.0,
+      "controller": "Unobserved",
+      "zone": "PX4 lab",
+      "lastSeen": "2026-12-31T02:42:48.426482+00:00"
+    }
+  },
+  {
+    "stamp": "2026-12-31T02:42:50.426395+00:00",
+    "seconds": 49.264,
+    "scenario": "normal",
+    "alerts": [],
+    "point": {
+      "residual": 0.01298,
+      "nis": 6e-05,
+      "cusum": 0.0,
+      "timestamp": "2026-12-31T02:42:50.426395+00:00",
+      "threshold": 9.04007
+    },
+    "drone": {
+      "id": "DRN-001",
+      "name": "Recorded X500",
+      "registered": true,
+      "status": "active",
+      "connection": "online",
+      "lat": 47.3979713,
+      "lon": 8.5461637,
+      "altitude_m": 0.191,
+      "speed_mps": 0.010506120351459312,
+      "heading_deg": 95.84,
+      "battery_pct": 55.0,
+      "controller": "Unobserved",
+      "zone": "PX4 lab",
+      "lastSeen": "2026-12-31T02:42:50.426395+00:00"
+    }
+  },
+  {
+    "stamp": "2026-12-31T02:42:52.426407+00:00",
+    "seconds": 51.264,
+    "scenario": "normal",
+    "alerts": [],
+    "point": {
+      "residual": 0.02348,
+      "nis": 0.00019,
+      "cusum": 0.0,
+      "timestamp": "2026-12-31T02:42:52.426407+00:00",
+      "threshold": 8.90687
+    },
+    "drone": {
+      "id": "DRN-001",
+      "name": "Recorded X500",
+      "registered": true,
+      "status": "active",
+      "connection": "online",
+      "lat": 47.3979716,
+      "lon": 8.5461638,
+      "altitude_m": 0.245,
+      "speed_mps": 0.007469513854121387,
+      "heading_deg": 95.84,
+      "battery_pct": 52.0,
+      "controller": "Unobserved",
+      "zone": "PX4 lab",
+      "lastSeen": "2026-12-31T02:42:52.426407+00:00"
+    }
+  }
+]

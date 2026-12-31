@@ -2,9 +2,11 @@ import { useEffect, useState } from 'react';
 import { LineChart, Line, ResponsiveContainer, Tooltip, XAxis, YAxis, Legend } from 'recharts';
 import { api } from '../../services/api';
 
-export function GPSIntegrity({ id }) {
-  const [points, setPoints] = useState([]);
+export function GPSIntegrity({ id, replay }) {
+  const [livePoints, setPoints] = useState([]);
+  const points = replay || livePoints;
   useEffect(() => {
+    if (replay) return;
     let active = true;
     let timer;
     async function update() {
@@ -19,11 +21,11 @@ export function GPSIntegrity({ id }) {
     }
     update();
     return () => { active = false; clearTimeout(timer); };
-  }, [id]);
+  }, [id, replay]);
   return (
     <section className="soc-card p-5">
       <h3 className="font-semibold text-white">GPS integrity</h3>
-      <p className="mb-4 text-xs text-slate-400">GPS–IMU innovation in metres · Last 100 samples</p>
+      <p className="mb-4 text-xs text-slate-400">GPS position residual in metres · Last 100 samples</p>
       {points?.length ? (
         <ResponsiveContainer width="100%" height={210}>
           <LineChart data={points}>

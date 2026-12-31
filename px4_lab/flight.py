@@ -140,6 +140,14 @@ def run():
             ),
             "landed",
         )
+        recorded = rows()
+        jump = next(
+            i for i, r in enumerate(recorded) if r["scenario"] == "gps_spoof_jump"
+        )
+        recovery = recorded[jump + 1 :]
+        if not recovery or any("GPS Spoofing" in r["findings"] for r in recovery):
+            raise RuntimeError("GPS follow-up findings after the single jump")
+        print("Clean recovery samples", len(recovery), flush=True)
         alerts = api.get("/alerts").raise_for_status().json()
         assert {"GPS Spoofing", "Rogue/Unknown Drone", "Unauthorized Controller"} <= {
             a["type"] for a in alerts

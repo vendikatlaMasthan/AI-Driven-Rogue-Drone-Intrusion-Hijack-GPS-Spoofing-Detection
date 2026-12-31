@@ -24,6 +24,7 @@ import {
   adaptSimStatus,
   adaptTrendSeries,
 } from '../services/adapters';
+import { recorded, replayFrame, eventIndex, lastFrame } from '../services/replay';
 import { useBackendStream } from '../hooks/useBackendStream';
 
 const DroneSOCContext = createContext(null);
@@ -64,6 +65,22 @@ function appendLog(eventLog, entry) {
 }
 
 function reducer(state, action) {
+  if (recorded) {
+    switch (action.type) {
+      case 'SIMULATION_TICK':
+        return state.simulation.isRunning ? replayFrame(state, state.index+1, true, state.changes) : state;
+      case 'TOGGLE_SIMULATION':
+        return state.index === lastFrame ? replayFrame(state, 0, true)
+          : replayFrame(state, state.index, !state.simulation.isRunning, state.changes);
+      case 'TRIGGER_SCENARIO':
+        return replayFrame(state, eventIndex(action.payload.id), false);
+      case 'RESET_DEMO':
+        return replayFrame(state, 0, true);
+      case 'UPDATE_ALERT_STATUS':
+        return replayFrame(state, state.index, state.simulation.isRunning,
+          { ...state.changes, [action.payload.id]: action.payload.status });
+    }
+  }
   switch (action.type) {
     case 'SET_CONNECTION_MODE': {
       const mode = action.payload;
@@ -437,7 +454,7 @@ function reducer(state, action) {
 }
 
 export function DroneSOCProvider({ children }) {
-  const [state, dispatch] = useReducer(reducer, undefined, cloneInitialState);
+  const [state, dispatch] = useReducer(reducer, undefined, () => recorded ? replayFrame(cloneInitialState(), 0, true) : cloneInitialState());
   const modeRef = useRef(state.connectionMode);
   useEffect(() => {
     modeRef.current = state.connectionMode;
@@ -541,6 +558,7 @@ export function DroneSOCProvider({ children }) {
       }
     }
 
+    if (recorded) return dispatch({type:'TOGGLE_SIMULATION'});
     const nextState = !state.simulation.isRunning;
     dispatch({ type: 'TOGGLE_SIMULATION' });
     pushToast(
@@ -552,6 +570,7 @@ export function DroneSOCProvider({ children }) {
 
   const updateAlertStatus = useCallback(
     async (alertId, status) => {
+      if (recorded) return dispatch({type:'UPDATE_ALERT_STATUS',payload:{id:alertId,status}});
       if (modeRef.current === 'live') {
         try {
           const updated = await api.patch(`/api/alerts/${encodeURIComponent(alertId)}`, {
@@ -582,6 +601,12 @@ export function DroneSOCProvider({ children }) {
 
   const triggerScenario = useCallback(
     async (scenarioId) => {
+      if (recorded) {
+        if (eventIndex(scenarioId) < 0) return;
+        dispatch({type:'TRIGGER_SCENARIO',payload:{id:scenarioId}});
+        pushToast('Replay paused at the recorded event. Open Alerts for evidence.', 'cyan', 'X500 replay');
+        return;
+      }
       if (modeRef.current === 'live') {
         const backendName = SCENARIO_TO_BACKEND[scenarioId] || scenarioId;
         const meta = SIMULATION_SCENARIOS.find((s) => s.id === scenarioId);
@@ -635,6 +660,7 @@ export function DroneSOCProvider({ children }) {
   );
 
   const resetDemo = useCallback(async () => {
+    if (recorded) return dispatch({type:'RESET_DEMO'});
     if (modeRef.current === 'live') {
       try {
         const reset = await api.post('/api/simulator/reset');

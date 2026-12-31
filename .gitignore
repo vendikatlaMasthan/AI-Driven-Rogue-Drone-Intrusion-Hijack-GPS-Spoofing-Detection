@@ -14,3 +14,4 @@ datasets/raw/
 flights/
 *.db-shm
 *.db-wal
+dist-replay/

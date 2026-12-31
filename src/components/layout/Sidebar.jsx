@@ -30,7 +30,7 @@ const LEVEL_BADGE = {
 };
 
 export function Sidebar({ isOpen, onClose }) {
-  const { metrics, isLiveBackend } = useDroneSOC();
+  const { metrics, isLiveBackend, simulation } = useDroneSOC();
 
   return (
     <>
@@ -148,7 +148,7 @@ export function Sidebar({ isOpen, onClose }) {
               <Radio className="h-3.5 w-3.5 text-cyan-400" aria-hidden="true" />
               Sector
             </span>
-            <span className="font-mono font-medium text-slate-200">BLR · 12.97°N</span>
+            <span className="font-mono font-medium text-slate-200">{simulation.source === 'X500 replay' ? 'X500 · 47.40°N' : 'BLR · 12.97°N'}</span>
           </div>
 
           <div
@@ -171,7 +171,7 @@ export function Sidebar({ isOpen, onClose }) {
               ) : (
                 <FlaskConical className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               )}
-              {isLiveBackend ? 'Live backend' : 'Demo mode'}
+              {isLiveBackend ? 'Live backend' : simulation.source === 'X500 replay' ? 'X500 replay' : 'Demo mode'}
             </div>
             <p
               className={`mt-1 text-[10.5px] leading-snug ${
@@ -180,7 +180,7 @@ export function Sidebar({ isOpen, onClose }) {
             >
               {isLiveBackend
                 ? 'Streaming live telemetry, SQLite alerts & Isolation Forest scores via FastAPI WS.'
-                : 'Backend unreachable. Showing local simulated sample data.'}
+                : simulation.source === 'X500 replay' ? 'Recorded Gazebo flight · Open Simulation to inspect the three tests.' : 'Backend unreachable. Showing local simulated sample data.'}
             </p>
           </div>
         </div>

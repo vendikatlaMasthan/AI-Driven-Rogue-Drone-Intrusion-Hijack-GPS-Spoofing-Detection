@@ -56,7 +56,7 @@ export function Topbar({ onOpenMenu, pageTitle, pageSubtitle, sectorCode }) {
           ) : (
             <>
               <FlaskConical className="h-3 w-3" aria-hidden="true" />
-              Demo mode
+              {simulation.source === 'X500 replay' ? 'X500 replay' : 'Demo mode'}
             </>
           )}
         </span>
@@ -77,7 +77,7 @@ export function Topbar({ onOpenMenu, pageTitle, pageSubtitle, sectorCode }) {
             />
           </span>
           <span className="font-mono text-[10.5px] font-semibold tracking-wider text-slate-200">
-            {simulation.isRunning ? 'LIVE' : 'HOLD'}
+            {simulation.isRunning ? (simulation.source === 'X500 replay' ? 'REPLAY' : 'LIVE') : 'HOLD'}
           </span>
           <span className="h-3 w-px bg-soc-border-bright" aria-hidden="true" />
           <span className="font-mono text-[11px] tabular-nums text-cyan-300">

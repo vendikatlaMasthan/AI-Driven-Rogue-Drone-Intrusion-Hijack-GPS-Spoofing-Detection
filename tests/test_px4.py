@@ -147,3 +147,41 @@ def test_saved_x500_flight():
         "unauthorized_control": ["Unauthorized Controller"],
         "gps_spoof_jump": ["GPS Spoofing"],
     }
+
+
+def test_isolated_jump_recovers_without_hiding_the_finding():
+    from pathlib import Path
+    from ai_engine.pipeline import DetectionPipeline
+    from backend.app.config import REGISTRY_PATH
+    from px4_lab.reader import Observation
+    from px4_lab.controller import inspect, packet
+
+    pipeline = DetectionPipeline(REGISTRY_PATH)
+    samples = Path(__file__).resolve().parents[1] / "docs/px4/observations.csv"
+    with samples.open() as f:
+        rows = list(csv.DictReader(f))
+
+    def process(n, case):
+        row = rows[n]
+        obs = Observation(**{k: float(row[k]) for k in Observation.__annotations__})
+        return inspect(pipeline, packet(obs, n, case, row["received_utc"]))
+
+    findings = [
+        (n, a["type"]) for n, r in enumerate(rows) for a in process(n, r["scenario"])
+    ]
+    assert findings == [
+        (15, "Rogue/Unknown Drone"),
+        (16, "Unauthorized Controller"),
+        (17, "GPS Spoofing"),
+    ]
+    points = pipeline.gps_checker.history["DRN-001"]
+    assert (
+        len(points) == 20 and points[-5]["residual"] > 90 and points[-4]["residual"] < 1
+    )
+    pipeline.reset()
+    for n in range(6):
+        process(n, "normal")
+    assert process(6, "gps_spoof_jump")
+    assert process(7, "gps_spoof_jump")
+    pipeline.reset()
+    assert not pipeline.gps_checker.pending_jumps

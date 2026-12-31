@@ -19,6 +19,7 @@ export function useBackendStream({ onMessage, onStateChange }) {
   }, [onMessage, onStateChange]);
 
   useEffect(() => {
+    if (import.meta.env.VITE_X500_REPLAY === '1') return;
     let cancelled = false;
     let ws = null;
     let reconnectTimer = null;

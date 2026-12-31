@@ -33,7 +33,7 @@ export function DroneDetails() {
     alerts,
     updateAlertStatus,
     fetchDroneDetail,
-    isLiveBackend,
+    gpsPoints, isLiveBackend,
   } = useDroneSOC();
 
   useEffect(() => {
@@ -270,7 +270,7 @@ export function DroneDetails() {
         </div>
       </div>
 
-      {isLiveBackend && <GPSIntegrity key={drone.id} id={drone.id} />}
+      {(isLiveBackend || (gpsPoints && drone.registered)) && <GPSIntegrity replay={gpsPoints} key={drone.id} id={drone.id} />}
 
       {/* Flight History Chart + Security Events Timeline */}
       <section className="grid grid-cols-1 gap-4 lg:grid-cols-12">

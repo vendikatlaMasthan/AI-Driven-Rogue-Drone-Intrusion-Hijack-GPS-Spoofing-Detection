@@ -51,7 +51,7 @@ def inspect(pipeline, p):
         analysis["gps"] = dict(
             p["gps"], lat=p["gps"]["lat"] + (0.001 if p["gps"]["lat"] < 89 else -0.001)
         )
-    gps = pipeline.gps_checker.check(analysis, entry)
+    gps = pipeline.gps_checker.check_observation(analysis, entry)
     if gps:
         findings.append(gps)
     return findings

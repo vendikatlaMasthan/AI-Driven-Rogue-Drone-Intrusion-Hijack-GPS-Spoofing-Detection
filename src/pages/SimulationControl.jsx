@@ -95,7 +95,15 @@ export function SimulationControl() {
     resetDemo,
   } = useDroneSOC();
 
-  const scenariosList = isLiveBackend
+  const replay = simulation.source === 'X500 replay';
+  const descriptions = {
+    rogue: 'One observation uses an unregistered test identity.',
+    unauthorized: 'The controller allowlist receives an unlisted test ID.',
+    spoofing: 'A position jump is applied to an analysis copy of one GPS reading.',
+  };
+  const scenariosList = simulation.source ? SIMULATION_SCENARIOS.filter(s => descriptions[s.id]).map(s => ({
+     ...s, severity: s.id === 'rogue' ? 'Critical' : 'High', targetDroneId: s.id === 'rogue' ? 'PX4-UNKNOWN' : 'DRN-001', description: descriptions[s.id],
+  })) : isLiveBackend
     ? [...SIMULATION_SCENARIOS, ...EXTRA_LIVE_SCENARIOS]
     : SIMULATION_SCENARIOS;
 
@@ -114,11 +122,10 @@ export function SimulationControl() {
           <div>
             <p className="soc-eyebrow">// Safe Local Injection Console</p>
             <h2 className="mt-1 text-base font-semibold text-white">
-              Dedicated Attack Simulation Control Panel
+              {replay ? 'X500 flight events' : 'Dedicated Attack Simulation Control Panel'}
             </h2>
             <p className="mt-1 max-w-2xl text-xs text-slate-400">
-              Inject pre-written simulated incidents to demonstrate DroneSOC response across the map,
-              radar, alert queue, and integrity gauge. Zero real radio or GPS hardware is used.
+              {replay ? 'Select a recorded event to pause the replay there. Selecting another event resets local triage edits.' : 'Run isolated software tests on telemetry copies. No radio transmissions or physical aircraft are involved.'}
             </p>
           </div>
         </div>
@@ -234,7 +241,7 @@ export function SimulationControl() {
                 onClick={() => triggerScenario(scenario.id)}
                 className={`soc-btn mt-5 w-full text-xs ${style.btn}`}
               >
-                Trigger {scenario.label}
+                {replay ? 'View' : 'Trigger'} {scenario.label}
               </button>
             </div>
           );
@@ -243,7 +250,7 @@ export function SimulationControl() {
         {/* Live Counter Summary Card */}
         <div className="soc-card hud-corners flex flex-col justify-between p-5">
           <div>
-            <p className="soc-eyebrow">Live Telemetry</p>
+            <p className="soc-eyebrow">{replay ? 'Recorded telemetry' : 'Live Telemetry'}</p>
             <h3 className="mt-1 text-sm font-semibold text-white">Current Demo State</h3>
             <div className="mt-4 grid grid-cols-2 gap-3 text-xs">
               <div className="rounded-lg border border-soc-border bg-soc-void/70 p-3">

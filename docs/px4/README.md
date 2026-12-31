@@ -97,3 +97,9 @@ The last log is a public hardware flight report, without verified attack labels.
 [Python tests](pytest.txt) · [Production build](build.txt) · [Browser walkthrough](browser.txt) · [Short dashboard replay capture](replay.csv) · [Local launch excerpt](local-start.txt)
 
 The browser walkthrough used the ULog replay and the built frontend. One marker appeared before the test identity was introduced. All three scenario requests returned 200 and the GPS chart rendered without uncaught page errors. The integration test also verifies MAVLink wire fixtures over UDP, alert delivery over WebSocket, SQLite state and CSV values. A local Ubuntu image on a restricted Debian host could not start the PX4 daemon because AF_UNIX sockets were unavailable. The Linux GitHub runner completed the X500 test above.
+
+## Recorded dashboard and isolated GPS jump recovery
+
+The archived observations above retain the original detector output, including four follow-up GPS findings. The PX4 adapter now saves estimator state before a jump. When the very next fix agrees with the prior motion within 5 metres and the gap from the trusted fix is at most 6 seconds, it resumes from that state. It preserves the initial alert and chart history. These limits suit this short hover test. Validate them again for other speeds and sampling rates.
+
+Run `python -m px4_lab.dashboard` from the repository root to regenerate the replay using the current detector and the original measurements. Build with `VITE_X500_REPLAY=1 npm run build -- --base ./ --outDir dist-replay` and serve with `python -m http.server 4173 --bind 127.0.0.1 --directory dist-replay`. Open http://127.0.0.1:4173/ and use Simulation Deck to jump to each event. The additional identity represents one test observation of the same aircraft. Triage edits are temporary. Playback uses precomputed detections and requires no live backend. Omit the flag for normal operation.
