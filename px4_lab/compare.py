@@ -1,5 +1,6 @@
 """Compare two public logs without publishing real-world positions or assuming labels."""
 
+import csv
 import hashlib
 import json
 import sys
@@ -13,7 +14,7 @@ from ai_engine.pipeline import DetectionPipeline
 from backend.app.config import REGISTRY_PATH
 
 from .controller import inspect, packet
-from .reader import ulog_rows
+from .reader import Observation, ulog_rows
 
 SOURCES = {
     "sitl": (
@@ -43,9 +44,29 @@ def fetch(key):
 
 
 def benchmark(key):
-    path = fetch(key)
-    log = ULog(str(path), ["vehicle_land_detected"])
-    samples = list(ulog_rows(path))
+    if key == "x500":
+        path = Path(__file__).resolve().parents[1] / "docs/px4/observations.csv"
+        with path.open(newline="") as f:
+            samples = [
+                Observation(
+                    **{
+                        k: float(row[k]) if k != "landed" else int(row[k])
+                        for k in Observation.__annotations__
+                    }
+                )
+                for row in csv.DictReader(f)
+            ]
+        url = "https://github.com/vendikatlaMasthan/AI-Driven-Rogue-Drone-Intrusion-Hijack-GPS-Spoofing-Detection/actions/runs/52888076644"
+        board, autostart = "PX4_SITL", 4001
+    else:
+        path = fetch(key)
+        log = ULog(str(path), ["vehicle_land_detected"])
+        samples = list(ulog_rows(path))
+        board, autostart = (
+            log.msg_info_dict["ver_hw"],
+            log.initial_parameters.get("SYS_AUTOSTART"),
+        )
+        url = SOURCES[key][0]
     if len(samples) < 6:
         raise ValueError("Too few samples")
     pipeline = DetectionPipeline(REGISTRY_PATH)
@@ -69,10 +90,10 @@ def benchmark(key):
                 )
             residuals = [v["residual"] for v in hist]
             summary = {
-                "url": SOURCES[key][0],
-                "sha256": SOURCES[key][1],
-                "board": log.msg_info_dict["ver_hw"],
-                "autostart": log.initial_parameters.get("SYS_AUTOSTART"),
+                "url": url,
+                "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                "board": board,
+                "autostart": autostart,
                 "samples": len(samples),
                 "duration_s": round(samples[-1].seconds - samples[0].seconds, 2),
                 "scored": len(hist),
@@ -92,4 +113,4 @@ if __name__ == "__main__":
     if sys.argv[1:] == ["--sample"]:
         print(fetch("sitl"))
     else:
-        print(json.dumps({k: benchmark(k) for k in SOURCES}, indent=2))
+        print(json.dumps({k: benchmark(k) for k in [*SOURCES, "x500"]}, indent=2))

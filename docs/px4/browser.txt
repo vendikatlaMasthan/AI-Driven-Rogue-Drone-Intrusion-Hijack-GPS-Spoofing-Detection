@@ -1,0 +1,118 @@
+monitoring DRONESOC
+
+AIRSPACE DEFENSE
+
+THREAT POSTURE
+
+NOMINAL
+
+LVL-1
+
+COMMAND MODULES
+
+Command  ['Live Drone Monitoring', 'PX4 · ULog replay · Altitude MSL']
+markers 1
+ · DRN-001 · PX4 lab
+
+Dossier
+Online
+Normal
+ALT
+
+488 m
+
+SPD
+
+0.0
+
+BAT
+
+100%
+
+POS: 47.3977, 8.5456 · CTRL: Unobserved
+
+SHORT-RANGE RADAR SCOPE
+SIM
+2.8km
+5.6km
+N
+RNG: 8.5 KM
+SWEEP ACTIVE
+001
+
+DATA LINK MATRIX
+
+Live Telemetry Feed
+Click any row to open full security dossier
+DRONE ID	LATITUDE	LONGITUDE	ALTITUDE	SPEED	CONNECTION	SECURITY	ACTION
+
+DRN-001
+
+ULog replay · DRN-001
+
+	47.3977	8.5456	488.0 m	0.0 m/s	
+Online	
+Normal	Details
+unknown_drone 200
+unauthorized_control 200
+gps_spoof_jump 200
+alerts DRONESOC
+
+AIRSPACE DEFENSE
+
+THREAT POSTURE
+
+ELEVATED
+
+LVL-3
+
+COMMAND MODULES
+
+Command ['Alerts & Incident Triage']
+ALT-1003
+GPS Spoofing
+
+Impossible GPS jump on DRN-001: 111.2 m deviation vs IMU (implied speed 54.8 m/s).
+
+Evidence
+mode=jump · distance_error_m=111.17 · gps_displacement_m=111.18 · implied_speed_mps=54.82
+	DRN-001	
+High	New	
+
+16:24:57
+
+Just now
+
+	
+Acknowledge
+Resolve
+
+
+ALT-1002
+Unauthorized Controller
+
+Command received for DRN-001 from unauthorized controller 'TEST-UNLISTED'.
+
+Evidence
+reason=unauthorized_controller · controller_id=TEST-UNLISTED · command_type= · source=ULog replay
+	DRN-001	
+High	New	
+
+16:24:55
+
+J
+drones/DRN-001 DRONESOC
+
+AIRSPACE DEFENSE
+
+THREAT POSTURE
+
+ELEVATED
+
+LVL-3
+
+COMMAND MODULES
+
+Command ['Aircraft Security Dossier', 'DRN-001']
+chart 1 errors []
+[{"residual":0.01814,"nis":8e-05,"cusum":0.0,"timestamp":"2026-12-30T16:24:51.852125+00:00","threshold":10.74319},{"residual":0.07523,"nis":0.0014,"cusum":0.0,"timestamp":"2026-12-

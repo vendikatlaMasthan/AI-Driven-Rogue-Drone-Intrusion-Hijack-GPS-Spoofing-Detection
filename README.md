@@ -1,5 +1,7 @@
 # DroneSOC — AI-Driven Rogue Drone Intrusion, Hijack & GPS Spoofing Detection System
 
+**PX4 integration branch** · [Run the single-drone lab, replay a flight and inspect evidence](docs/px4/README.md). The original simulator below remains available.
+
 Defensive, local-only drone security operations centre (SOC) combining a kinematic UAV telemetry simulator, HMAC-SHA256 command authentication, GPS-vs-IMU dead-reckoning spoofing detection, a scikit-learn Isolation Forest behavioural anomaly scorer, FastAPI + SQLite + WebSocket backend, and a React + Vite + Tailwind tactical dashboard.
 
 > **Safety Notice:** All telemetry, GPS offsets, RF signal drops, and attacks are 100% synthetic numbers inside local simulation packets. No real drones, radio hardware, or GPS signals are used.

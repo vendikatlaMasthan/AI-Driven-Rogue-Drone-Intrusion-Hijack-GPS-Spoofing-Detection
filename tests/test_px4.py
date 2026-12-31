@@ -100,3 +100,50 @@ def test_mavlink_ws(tmp_path):
         assert client.post("/api/simulator/stop").json()["is_running"] is False
         assert client.post("/api/simulator/start").json()["is_running"]
     assert not controller.thread.is_alive()
+
+
+def test_station_connection():
+    """Only the isolated simulator port receives a ground station heartbeat."""
+    from px4_lab.ground_station import GroundStation
+
+    station = GroundStation()
+    link = mav.MAVLink(None, srcSystem=1, srcComponent=1)
+    message = link.heartbeat_encode(
+        mav.MAV_TYPE_QUADROTOR, mav.MAV_AUTOPILOT_PX4, 0, 0, mav.MAV_STATE_STANDBY
+    )
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sitl:
+        sitl.bind(("127.0.0.1", 14580))
+        sitl.settimeout(0.25)
+        station.start()
+        try:
+            for _ in range(10):
+                sitl.sendto(message.pack(link), ("127.0.0.1", 14540))
+                try:
+                    frame, addr = sitl.recvfrom(512)
+                except TimeoutError:
+                    continue
+                assert addr == ("127.0.0.1", 14540)
+                heartbeat = link.parse_char(frame)
+                assert heartbeat.get_type() == "HEARTBEAT"
+                assert heartbeat.type == mav.MAV_TYPE_GCS
+                assert station.connected()
+                break
+            else:
+                raise AssertionError("station did not respond")
+        finally:
+            station.close()
+    assert not station.thread.is_alive()
+
+
+def test_saved_x500_flight():
+    from px4_lab.compare import benchmark
+
+    summary = benchmark("x500")
+    assert summary["landed_states"] == [1, 3, 2, 4, 1]
+    assert summary["scored"] == 21
+    assert summary["original_findings"] == 0
+    assert summary["single_test_on_copy"] == {
+        "unknown_drone": ["Rogue/Unknown Drone"],
+        "unauthorized_control": ["Unauthorized Controller"],
+        "gps_spoof_jump": ["GPS Spoofing"],
+    }

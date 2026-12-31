@@ -1,0 +1,16 @@
+
+______  __   __    ___ 
+| ___ \ \ \ / /   /   |
+| |_/ /  \ V /   / /| |
+|  __/   /   \  / /_| |
+| |     / /^\ \ \___  |
+\_|     \/   \/     |_/
+
+px4 starting.
+
+ERROR [px4_daemon] error creating socket
+INFO  [px4] startup script: /bin/sh etc/init.d-posix/rcS 0
+INFO  [init] found model autostart file as SYS_AUTOSTART=4001
+ERROR [px4_daemon] error creating socket
+Error: no autostart file found (/home/agent/.local/share/px4/rootfs/etc/init.d-posix/airframes/ERROR [px4_daemon] error creating socket_*)
+ERROR [px4] Startup script returned with return value: 256

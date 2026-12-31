@@ -55,5 +55,35 @@
         "GPS Spoofing"
       ]
     }
+  },
+  "x500": {
+    "url": "https://github.com/vendikatlaMasthan/AI-Driven-Rogue-Drone-Intrusion-Hijack-GPS-Spoofing-Detection/actions/runs/52888076644",
+    "sha256": "02b0f73dfe8f93ce0f662f93b80498af9928787a72921a135eaaf570c5f70ee7",
+    "board": "PX4_SITL",
+    "autostart": 4001,
+    "samples": 22,
+    "duration_s": 42.0,
+    "scored": 21,
+    "original_findings": 0,
+    "median_m": 0.04207,
+    "p95_m": 0.06958,
+    "landed_states": [
+      1,
+      3,
+      2,
+      4,
+      1
+    ],
+    "single_test_on_copy": {
+      "unknown_drone": [
+        "Rogue/Unknown Drone"
+      ],
+      "unauthorized_control": [
+        "Unauthorized Controller"
+      ],
+      "gps_spoof_jump": [
+        "GPS Spoofing"
+      ]
+    }
   }
 }

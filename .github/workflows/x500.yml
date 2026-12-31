@@ -28,6 +28,7 @@ jobs:
         env:
           VITE_API_URL: http://127.0.0.1:8107
       - run: python -m pip install playwright
+      - run: python -m pytest -q
       - run: python -m px4_lab.flight
         env:
           DRONESOC_BROWSER_TEST: "1"
